@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinh Dưỡng AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',sans-serif;background:#f8faf9;color:#1a1a1a;min-height:100vh}
+.header{background:#fff;border-bottom:1px solid #e8f5ee;position:sticky;top:0;z-index:20;padding:12px 16px}
+.header-inner{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:#1D9E75;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-title{font-size:16px;font-weight:600;color:#0F6E56;line-height:1.2}
+.logo-sub{font-size:11px;color:#888;margin-top:1px}
+.badge-ready{font-size:11px;font-weight:500;color:#0F6E56;background:#E1F5EE;border:1px solid #9FE1CB;border-radius:8px;padding:4px 10px}
+.nav-bar{background:#fff;border-bottom:1px solid #f0f0f0;position:sticky;top:57px;z-index:10}
+.nav-inner{max-width:680px;margin:0 auto;padding:6px 10px;display:flex;gap:4px;flex-wrap:wrap}
+.nav-btn{flex-shrink:0;padding:6px 12px;border-radius:8px;border:none;font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;transition:all .15s;background:transparent;color:#888;white-space:nowrap}
+.nav-btn:hover{background:#f0f0f0;color:#333}
+.nav-btn.active{background:#1D9E75;color:#fff}
+main{max-width:680px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.active{display:block}
+.card{background:#fff;border-radius:16px;border:1px solid #eef0ee;padding:20px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:600;color:#0F6E56;margin-bottom:4px}
+.card-sub{font-size:12px;color:#aaa;margin-bottom:16px}
+input,select,textarea{width:100%;padding:10px 14px;border:1px solid #e0e0e0;border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:#1a1a1a;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#1D9E75;box-shadow:0 0 0 3px rgba(29,158,117,.12)}
+label{font-size:12px;color:#888;margin-bottom:5px;display:block}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.form-field{display:flex;flex-direction:column}
+.btn{padding:11px 20px;border-radius:10px;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:#1D9E75;color:#fff}
+.btn-primary:hover{background:#0F6E56}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary:disabled{background:#9FE1CB;cursor:not-allowed}
+.btn-outline{background:#fff;color:#666;border:1px solid #e0e0e0}
+.btn-outline:hover{background:#f5f5f5}
+.btn-full{width:100%}
+.chat-box{min-height:180px;max-height:400px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:10px;padding:4px 0}
+.chat-box::-webkit-scrollbar{width:3px}
+.chat-box::-webkit-scrollbar-thumb{background:#9FE1CB;border-radius:4px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.user{justify-content:flex-end}
+.msg-avatar{width:28px;height:28px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.bubble{padding:10px 14px;font-size:13px;line-height:1.6;max-width:85%}
+.bubble.ai{background:#f2f2f2;color:#333;border-radius:4px 14px 14px 14px}
+.bubble.user{background:#1D9E75;color:#fff;border-radius:14px 4px 14px 14px}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row input{flex:1}
+.quick-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid #9FE1CB;color:#0F6E56;background:#E1F5EE;cursor:pointer;font-family:inherit;transition:background .15s}
+.pill:hover{background:#9FE1CB}
+.result-box{margin-top:14px;background:#f0faf5;border-radius:12px;padding:16px;display:none}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.result-stat{background:#fff;border-radius:10px;padding:12px;text-align:center;border:1px solid #e8f5ee}
+.result-stat-val{font-size:22px;font-weight:600;color:#1D9E75}
+.result-stat-lbl{font-size:11px;color:#aaa;margin-top:3px}
+.result-stat-sub{font-size:11px;font-weight:500;margin-top:4px}
+.result-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.result-row span:first-child{color:#888}
+.result-row span:last-child{font-weight:500;color:#0F6E56}
+.meal-grid{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.meal-item{background:#f0faf5;border-radius:10px;padding:12px;border:1px solid #e8f5ee}
+.meal-label{font-size:11px;font-weight:600;color:#0F6E56;margin-bottom:4px}
+.meal-name{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:2px}
+.meal-info{font-size:12px;color:#888}
+.meal-total{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #e0e0e0;margin-top:4px}
+.meal-total span:last-child{font-weight:600;color:#1D9E75}
+.tracker-list{display:flex;flex-direction:column}
+.tracker-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f5f5f5;font-size:13px}
+.tracker-row:last-child{border-bottom:none}
+.tracker-time{font-size:11px;color:#bbb;width:36px;flex-shrink:0}
+.tracker-name{flex:1;color:#333}
+.tracker-calo{font-weight:500;color:#1D9E75;margin-right:6px}
+.tracker-del{background:none;border:1px solid #f0f0f0;border-radius:6px;font-size:12px;color:#ccc;cursor:pointer;padding:2px 8px;font-family:inherit}
+.tracker-del:hover{color:#e24b4a;border-color:#f09595}
+.tracker-total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #eee;margin-top:4px}
+.gl-tab-row{display:flex;gap:6px;margin-bottom:14px}
+.gl-tab-btn{flex:1;padding:8px;border-radius:10px;border:1px solid #e0e0e0;background:#fff;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;color:#888;transition:all .15s}
+.gl-tab-btn.active{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.gl-panel{display:none}.gl-panel.active{display:block}
+.gl-item{border:1px solid #f0f0f0;border-radius:12px;overflow:hidden;margin-bottom:8px}
+.gl-item-head{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .15s}
+.gl-item-head:hover{background:#f9f9f9}
+.gl-item-body{display:none;padding:12px 14px;font-size:12px;line-height:1.8;color:#555;border-top:1px solid #f0f0f0;white-space:pre-line}
+.gl-item-body.open{display:block}
+.gl-source-chip{font-size:11px;padding:4px 10px;background:#f5f5f5;border:1px solid #e8e8e8;border-radius:20px;color:#666;text-decoration:none;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.gl-source-chip:hover{border-color:#1D9E75;color:#0F6E56}
+.db-filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.db-filter-btn{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid #e0e0e0;background:#fff;color:#888;cursor:pointer;font-family:inherit;transition:all .15s}
+.db-filter-btn.active{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.db-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.db-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;cursor:pointer;text-align:left;font-family:inherit;transition:border-color .15s;width:100%}
+.db-card:hover{border-color:#9FE1CB}
+.db-card.selected{border-color:#1D9E75;border-width:1.5px}
+.db-nhom{font-size:10px;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:6px}
+.db-ten{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:2px}
+.db-en{font-size:11px;color:#bbb}
+.db-detail{margin-top:10px;border:1px solid #9FE1CB;border-radius:14px;overflow:hidden}
+.db-detail-head{padding:14px 16px;border-bottom:1px solid #e8f5ee;display:flex;justify-content:space-between;align-items:flex-start;background:#f5fbf8}
+.db-detail-close{background:none;border:none;font-size:20px;color:#ccc;cursor:pointer;line-height:1;padding:0 4px}
+.db-detail-close:hover{color:#666}
+.db-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px;border-bottom:1px solid #f0f0f0}
+.db-stat{background:#f9f9f9;border-radius:8px;padding:8px;text-align:center}
+.db-stat-val{font-size:11px;font-weight:500;color:#1D9E75}
+.db-stab-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.db-stab{padding:5px 12px;border-radius:8px;border:1px solid #e0e0e0;background:#fff;font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;color:#888;transition:all .15s}
+.db-stab.active{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.db-content{padding:0 16px 16px}
+.db-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.db-list li{display:flex;gap:8px;font-size:13px;line-height:1.5}
+.db-list li::before{content:"•";color:#1D9E75;flex-shrink:0;margin-top:1px}
+.food-good{display:inline-flex;font-size:12px;padding:4px 10px;border-radius:20px;background:#E1F5EE;color:#085041;margin:3px 3px 3px 0}
+.food-bad{display:inline-flex;font-size:12px;padding:4px 10px;border-radius:20px;background:#FCEBEB;color:#791F1F;margin:3px 3px 3px 0}
+.lookup-hint{font-size:12px;padding:6px 10px;border-radius:8px;margin-bottom:8px;display:none}
+.lookup-hint.ok{background:#E1F5EE;color:#0F6E56;display:block}
+.lookup-hint.err{background:#FCEBEB;color:#791F1F;display:block}
+.lookup-hint.loading{background:#f0f0f0;color:#888;display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fade-up{animation:fadeUp .2s ease}
+</style>
+</head>
+<body>
+
+<!-- API Key Modal -->
+<div id="gk-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:20px;padding:28px;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.15)">
+    <div style="font-size:16px;font-weight:600;color:#0F6E56;margin-bottom:6px">🔑 Nhập Gemini API Key</div>
+    <div style="font-size:12px;color:#888;margin-bottom:16px;line-height:1.7">
+      Lấy miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#1D9E75">aistudio.google.com/apikey</a><br>
+      Key lưu trên trình duyệt của bạn, không gửi đi đâu khác.
+    </div>
+    <input id="gk-inp" type="text" placeholder="AIzaSy..." style="width:100%;padding:10px 14px;border:1px solid #9FE1CB;border-radius:10px;font-size:14px;font-family:inherit;outline:none;margin-bottom:12px">
+    <div style="display:flex;gap:8px">
+      <button onclick="saveKey()" style="flex:1;padding:11px;background:#1D9E75;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer">Lưu &amp; dùng</button>
+      <button onclick="closeKeyModal()" style="padding:11px 16px;background:#f5f5f5;color:#666;border:none;border-radius:10px;font-size:14px;font-family:inherit;cursor:pointer">Huỷ</button>
+    </div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M8 12s1 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>
+      <div><div class="logo-title">Dinh Dưỡng AI</div><div class="logo-sub">Tư vấn cá nhân hoá</div></div>
+    </div>
+    <div class="badge-ready">Gemini 2.5 Flash ✓</div>
+  </div>
+</div>
+
+<!-- API Key status bar -->
+<div style="background:#E1F5EE;border-bottom:1px solid #9FE1CB;padding:6px 16px">
+  <div style="max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+    <div style="font-size:11px;color:#0F6E56;font-weight:500">Gemini API Key:</div>
+    <div id="gk-st" style="font-size:11px"></div>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="goTab('chat',this)">Chatbot AI</button>
+    <button class="nav-btn" onclick="goTab('bmi',this)">BMI &amp; Calo</button>
+    <button class="nav-btn" onclick="goTab('menu',this)">Thực đơn AI</button>
+    <button class="nav-btn" onclick="goTab('tracker',this)">Nhật ký</button>
+    <button class="nav-btn" onclick="goTab('guideline',this)">Guideline</button>
+    <button class="nav-btn" onclick="goTab('database',this)">Database</button>
+    <button class="nav-btn" onclick="goTab('sanpham',this)">Sản phẩm</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══ CHAT ══ -->
+<div id="tab-chat" class="tab active">
+  <div class="card">
+    <div class="card-title">Hỏi chuyên gia AI</div>
+    <div class="card-sub">Gemini 2.5 Flash tư vấn dựa trên kiến thức dinh dưỡng cập nhật</div>
+    <div class="chat-box" id="chat-box">
+      <div class="msg"><div class="msg-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12s1 2 4 2 4-2 4-2"/></svg></div><div class="bubble ai">Xin chào! Tôi là chuyên gia dinh dưỡng AI (Gemini 2.5 Flash). Bạn muốn hỏi gì về chế độ ăn uống?</div></div>
+    </div>
+    <div class="chat-input-row">
+      <input id="chat-inp" type="text" placeholder="Câu hỏi dinh dưỡng..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn btn-primary" onclick="sendChat()">Gửi</button>
+    </div>
+    <div class="quick-pills">
+      <button class="pill" onclick="quickAsk('Tôi nên ăn gì trước khi tập gym?')">Trước tập gym</button>
+      <button class="pill" onclick="quickAsk('Thực đơn giảm cân 1500 calo cho người Việt?')">Giảm cân 1500 kcal</button>
+      <button class="pill" onclick="quickAsk('Thực phẩm giàu protein tốt nhất?')">Protein cao</button>
+      <button class="pill" onclick="quickAsk('Chế độ ăn cho người tiểu đường type 2?')">Tiểu đường</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BMI ══ -->
+<div id="tab-bmi" class="tab">
+  <div class="card">
+    <div class="card-title">Tính BMI &amp; Calo cần thiết</div>
+    <div class="card-sub">Công thức Mifflin-St Jeor chuẩn quốc tế</div>
+    <div class="form-grid">
+      <div class="form-field"><label>Cân nặng (kg)</label><input type="number" id="f-can" placeholder="VD: 60" min="30" max="200"></div>
+      <div class="form-field"><label>Chiều cao (cm)</label><input type="number" id="f-cao" placeholder="VD: 165" min="100" max="250"></div>
+      <div class="form-field"><label>Tuổi</label><input type="number" id="f-tuoi" placeholder="VD: 25" min="10" max="100"></div>
+      <div class="form-field"><label>Giới tính</label><select id="f-gt"><option value="nu">Nữ</option><option value="nam">Nam</option></select></div>
+    </div>
+    <div class="form-field" style="margin-bottom:14px"><label>Mức độ vận động</label>
+      <select id="f-vd"><option value="it">Ít vận động</option><option value="nhe">Nhẹ (1–3 ngày/tuần)</option><option value="vua">Vừa (3–5 ngày/tuần)</option><option value="nhieu">Nhiều (6–7 ngày/tuần)</option></select>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="tinhBMI()">Tính ngay</button>
+    <div class="result-box" id="bmi-result">
+      <div class="result-grid">
+        <div class="result-stat"><div class="result-stat-val" id="r-bmi">—</div><div class="result-stat-lbl">BMI</div><div class="result-stat-sub" id="r-bmi-st"></div></div>
+        <div class="result-stat"><div class="result-stat-val" id="r-tdee">—</div><div class="result-stat-lbl">Calo duy trì / ngày</div></div>
+      </div>
+      <div class="result-row"><span>Giảm cân (−500 kcal)</span><span id="r-giam">—</span></div>
+      <div class="result-row"><span>Tăng cân (+500 kcal)</span><span id="r-tang">—</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MENU ══ -->
+<div id="tab-menu" class="tab">
+  <div class="card">
+    <div class="card-title">Tạo thực đơn bằng AI</div>
+    <div class="card-sub">Gemini 2.5 Flash tạo thực đơn 1 ngày phù hợp mục tiêu</div>
+    <div class="form-field" style="margin-bottom:10px"><label>Mục tiêu calo/ngày (kcal)</label><input type="number" id="td-calo" placeholder="VD: 1800"></div>
+    <div class="form-field" style="margin-bottom:10px"><label>Mục tiêu</label><select id="td-mt"><option>Giảm cân</option><option>Tăng cơ</option><option>Duy trì sức khoẻ</option></select></div>
+    <div class="form-field" style="margin-bottom:14px"><label>Không ăn được (nếu có)</label><input type="text" id="td-diung" placeholder="VD: hải sản, đậu phộng..."></div>
+    <button class="btn btn-primary btn-full" id="td-btn" onclick="taoThucDon()">Tạo thực đơn bằng AI</button>
+    <div id="td-result"></div>
+  </div>
+</div>
+
+<!-- ══ TRACKER ══ -->
+<div id="tab-tracker" class="tab">
+  <div class="card">
+    <div class="card-title">Nhật ký calo hôm nay</div>
+    <div class="card-sub">Tra calo tự động bằng USDA + AI — dữ liệu lưu trong trình duyệt</div>
+
+    <!-- Auto lookup -->
+    <div style="background:#f0faf5;border-radius:10px;padding:12px;margin-bottom:12px;border:1px solid #e8f5ee">
+      <div style="font-size:12px;font-weight:600;color:#0F6E56;margin-bottom:8px">🔍 Tra calo tự động</div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input type="text" id="nk-lookup-inp" placeholder="Nhập tên món ăn..." style="flex:1" onkeydown="if(event.key==='Enter')autoLookupCalo()">
+        <button class="btn btn-primary" style="padding:10px 14px;font-size:12px;white-space:nowrap" onclick="autoLookupCalo()">Tra calo</button>
+      </div>
+      <div id="nk-lookup-result" class="lookup-hint"></div>
+      <div id="nk-lookup-sugg" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
+    </div>
+
+    <div style="font-size:12px;color:#aaa;margin-bottom:6px">Hoặc nhập thủ công:</div>
+    <div class="chat-input-row" style="margin-bottom:14px">
+      <input type="text" id="nk-ten" placeholder="Tên món ăn..." style="flex:1">
+      <input type="number" id="nk-calo" placeholder="Kcal" style="width:80px">
+      <button class="btn btn-primary" style="padding:10px 16px;font-size:18px" onclick="themMon()">+</button>
+    </div>
+    <div class="tracker-list" id="nk-list"></div>
+    <div class="tracker-total" id="nk-total" style="display:none">
+      <span style="font-size:13px;color:#888">Tổng hôm nay</span>
+      <span style="font-size:18px;font-weight:600;color:#1D9E75" id="nk-sum"></span>
+    </div>
+    <button class="btn btn-outline btn-full" style="margin-top:12px;font-size:12px" onclick="xoaNhatKy()">Xoá tất cả</button>
+  </div>
+</div>
+
+<!-- ══ GUIDELINE ══ -->
+<div id="tab-guideline" class="tab">
+  <div class="card">
+    <div class="card-title">Guideline Dinh Dưỡng Thế Giới</div>
+    <div class="card-sub">WHO, Harvard, DGA, EAT-Lancet, EFSA — Cập nhật tự động bằng AI</div>
+    <div class="gl-tab-row">
+      <button class="gl-tab-btn active" onclick="glSwitch('search',this)">Tìm kiếm AI</button>
+      <button class="gl-tab-btn" onclick="glSwitch('update',this)">🔄 Cập nhật</button>
+      <button class="gl-tab-btn" onclick="glSwitch('list',this)">Có sẵn</button>
+      <button class="gl-tab-btn" onclick="glSwitch('link',this)">Dán link</button>
+    </div>
+
+    <!-- TÌM KIẾM AI -->
+    <div class="gl-panel active" id="gl-search">
+      <div class="chat-input-row" style="margin-bottom:10px">
+        <input id="gl-q" type="text" placeholder="VD: Khuyến nghị omega-3 WHO 2024..." onkeydown="if(event.key==='Enter')searchGL()">
+        <button class="btn btn-primary" id="gl-btn" onclick="searchGL()">Tìm</button>
+      </div>
+      <div class="quick-pills" style="margin-bottom:12px">
+        <button class="pill" onclick="glQuick('Khuyến nghị đường và muối WHO 2024')">Đường &amp; muối WHO</button>
+        <button class="pill" onclick="glQuick('Harvard Healthy Eating Plate hướng dẫn')">Harvard Plate</button>
+        <button class="pill" onclick="glQuick('Dietary Guidelines Americans 2020-2025')">DGA 2020–2025</button>
+        <button class="pill" onclick="glQuick('EAT-Lancet planetary health diet')">EAT-Lancet</button>
+      </div>
+      <div id="gl-result" style="font-size:13px;line-height:1.7;color:#444"></div>
+      <div id="gl-sources"></div>
+    </div>
+
+    <!-- TỰ ĐỘNG CẬP NHẬT -->
+    <div class="gl-panel" id="gl-update">
+      <div style="background:#f0faf5;border-radius:12px;padding:14px;border:1px solid #e8f5ee;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:600;color:#0F6E56;margin-bottom:6px">🔄 Tự động cập nhật guideline mới nhất</div>
+        <div style="font-size:12px;color:#888;margin-bottom:10px">AI tìm kiếm các khuyến nghị mới nhất từ WHO, Harvard, ADA, ESC/EAS và tóm tắt cho bạn.</div>
+        <button class="btn btn-primary btn-full" id="gl-update-btn" onclick="autoUpdateGL()">🔄 Cập nhật ngay</button>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:#888;margin-bottom:8px">Tìm theo chủ đề:</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <button class="btn btn-outline" style="font-size:12px;padding:8px" onclick="updateByTopic('Tim mạch và huyết áp 2024-2025')">❤️ Tim mạch</button>
+        <button class="btn btn-outline" style="font-size:12px;padding:8px" onclick="updateByTopic('Tiểu đường và chế độ ăn 2024-2025')">🩸 Tiểu đường</button>
+        <button class="btn btn-outline" style="font-size:12px;padding:8px" onclick="updateByTopic('Ung thư và dinh dưỡng phòng ngừa 2024')">🎗️ Ung thư</button>
+        <button class="btn btn-outline" style="font-size:12px;padding:8px" onclick="updateByTopic('Protein và tập luyện thể thao 2024')">💪 Thể thao</button>
+        <button class="btn btn-outline" style="font-size:12px;padding:8px" onclick="updateByTopic('Dinh dưỡng trẻ em và mẹ bầu 2024')">👶 Mẹ &amp; bé</button>
+        <button class="btn btn-outline" style="font-size:12px;padding:8px" onclick="updateByTopic('Dinh dưỡng người cao tuổi 2024')">👴 Người cao tuổi</button>
+      </div>
+      <div id="gl-update-result" style="font-size:13px;line-height:1.7"></div>
+    </div>
+
+    <!-- CÓ SẴN -->
+    <div class="gl-panel" id="gl-list"><div id="gl-list-content"></div></div>
+
+    <!-- DÁN LINK -->
+    <div class="gl-panel" id="gl-link">
+      <p style="font-size:12px;color:#aaa;margin-bottom:10px">Dán link bài báo / guideline → AI tóm tắt</p>
+      <textarea id="gl-url" rows="2" placeholder="https://www.who.int/..." style="margin-bottom:8px;resize:none"></textarea>
+      <input id="gl-lq" type="text" placeholder="Câu hỏi cụ thể (không bắt buộc)" style="margin-bottom:12px">
+      <button class="btn btn-primary btn-full" id="gl-link-btn" onclick="readLink()">AI đọc &amp; tóm tắt</button>
+      <div id="gl-link-result" style="margin-top:12px;font-size:13px;line-height:1.7"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DATABASE ══ -->
+<div id="tab-database" class="tab">
+  <div class="card">
+    <div class="card-title">Database Dinh Dưỡng Bệnh Lý</div>
+    <div class="card-sub">14 bệnh lý — tra cứu chế độ ăn từ tài liệu y khoa chuyên sâu</div>
+    <input type="text" id="db-search" placeholder="Tìm bệnh... (tiểu đường, suy tim, thận, gan...)" oninput="dbFilter(this.value)" style="margin-bottom:12px">
+    <div class="db-filter-row" id="db-filters"></div>
+    <div class="db-grid" id="db-grid"></div>
+    <div id="db-detail"></div>
+  </div>
+</div>
+
+<!-- ══ SẢN PHẨM ══ -->
+<div id="tab-sanpham" class="tab">
+  <div class="card">
+    <div class="card-title">Tra cứu dinh dưỡng sản phẩm</div>
+    <div class="card-sub">Tìm theo tên, quét mã vạch, chụp nhãn, hoặc tra trực tiếp từ web hãng</div>
+    <div class="gl-tab-row" style="flex-wrap:wrap;gap:6px">
+      <button class="gl-tab-btn active" style="flex:none;padding:7px 14px;font-size:12px" onclick="spSwitch('search',this)">Tìm tên</button>
+      <button class="gl-tab-btn" style="flex:none;padding:7px 14px;font-size:12px" onclick="spSwitch('barcode',this)">Mã vạch</button>
+      <button class="gl-tab-btn" style="flex:none;padding:7px 14px;font-size:12px" onclick="spSwitch('photo',this)">Chụp nhãn</button>
+      <button class="gl-tab-btn" style="flex:none;padding:7px 14px;font-size:12px" onclick="spSwitch('vn',this)">Thực phẩm VN</button>
+      <button class="gl-tab-btn" style="flex:none;padding:7px 14px;font-size:12px" onclick="spSwitch('compare',this)">So sánh</button>
+    </div>
+
+    <div class="gl-panel active" id="sp-search">
+      <div class="chat-input-row" style="margin-bottom:10px">
+        <input id="sp-q" type="text" placeholder="VD: Yakult, sữa TH True Milk, mì Hảo Hảo..." onkeydown="if(event.key==='Enter')searchProduct()">
+        <button class="btn btn-primary" id="sp-btn" onclick="searchProduct()">Tìm</button>
+      </div>
+      <div class="quick-pills" style="margin-bottom:12px">
+        <button class="pill" onclick="spQuick('Sữa TH True Milk ít đường thành phần dinh dưỡng')">TH True Milk</button>
+        <button class="pill" onclick="spQuick('Mì Hảo Hảo tôm chua cay thành phần dinh dưỡng')">Mì Hảo Hảo</button>
+        <button class="pill" onclick="spQuick('Yakult probiotic drink nutrition facts')">Yakult</button>
+        <button class="pill" onclick="spQuick('Pocari Sweat thành phần dinh dưỡng')">Pocari Sweat</button>
+      </div>
+      <div id="sp-result" style="font-size:13px;line-height:1.7;color:#444"></div>
+      <div id="sp-sources"></div>
+    </div>
+
+    <div class="gl-panel" id="sp-barcode">
+      <p style="font-size:12px;color:#888;margin-bottom:12px">Nhập mã vạch (EAN-13) hoặc dùng camera để quét</p>
+      <div class="chat-input-row" style="margin-bottom:10px">
+        <input id="sp-barcode-inp" type="text" placeholder="VD: 8934563141714" pattern="[0-9]*" inputmode="numeric">
+        <button class="btn btn-primary" onclick="lookupBarcode()">Tra</button>
+      </div>
+      <button class="btn btn-outline btn-full" style="margin-bottom:12px" onclick="startCamera()">Bật camera quét mã vạch</button>
+      <div id="sp-camera-wrap" style="display:none">
+        <video id="sp-video" autoplay playsinline style="width:100%;border-radius:10px;background:#000;max-height:220px"></video>
+        <p style="font-size:11px;color:#aaa;text-align:center;margin-top:6px">Hướng camera vào mã vạch</p>
+        <button class="btn btn-outline btn-full" style="margin-top:8px" onclick="stopCamera()">Dừng camera</button>
+      </div>
+      <div id="sp-barcode-result" style="margin-top:12px;font-size:13px;line-height:1.7"></div>
+    </div>
+
+    <div class="gl-panel" id="sp-photo">
+      <p style="font-size:12px;color:#888;margin-bottom:12px">Chụp ảnh bảng thành phần / nhãn dinh dưỡng → AI đọc và phân tích</p>
+      <label style="display:block;border:2px dashed #9FE1CB;border-radius:12px;padding:24px;text-align:center;cursor:pointer;margin-bottom:12px;background:#f5fbf8" id="sp-upload-label">
+        <div style="font-size:13px;color:#0F6E56;font-weight:500">Chọn ảnh hoặc chụp ảnh nhãn</div>
+        <div style="font-size:11px;color:#aaa;margin-top:4px">JPG, PNG — từ thư viện ảnh hoặc camera</div>
+        <input type="file" id="sp-img-inp" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(this)">
+      </label>
+      <div id="sp-img-preview" style="display:none;margin-bottom:12px">
+        <img id="sp-preview-img" style="width:100%;border-radius:10px;max-height:200px;object-fit:contain;background:#f5f5f5">
+      </div>
+      <button class="btn btn-primary btn-full" id="sp-analyze-btn" style="display:none" onclick="analyzePhoto()">AI phân tích nhãn dinh dưỡng</button>
+      <div id="sp-photo-result" style="margin-top:12px;font-size:13px;line-height:1.7"></div>
+    </div>
+
+    <div class="gl-panel" id="sp-vn">
+      <input type="text" id="sp-vn-search" placeholder="Tìm thực phẩm Việt Nam..." oninput="filterVN(this.value)" style="margin-bottom:12px">
+      <div class="db-filter-row" id="sp-vn-filters"></div>
+      <div id="sp-vn-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+      <div id="sp-vn-detail" style="margin-top:10px"></div>
+    </div>
+
+    <div class="gl-panel" id="sp-compare">
+      <p style="font-size:12px;color:#888;margin-bottom:10px">Nhập 2–3 sản phẩm để AI so sánh dinh dưỡng</p>
+      <div class="form-field" style="margin-bottom:8px"><label>Sản phẩm 1</label><input type="text" id="cmp-1" placeholder="VD: Sữa TH True Milk ít đường 110ml"></div>
+      <div class="form-field" style="margin-bottom:8px"><label>Sản phẩm 2</label><input type="text" id="cmp-2" placeholder="VD: Sữa Vinamilk ít đường 110ml"></div>
+      <div class="form-field" style="margin-bottom:12px"><label>Sản phẩm 3 (không bắt buộc)</label><input type="text" id="cmp-3" placeholder="VD: Sữa Milo hộp 180ml"></div>
+      <div class="form-field" style="margin-bottom:12px"><label>Mục tiêu so sánh</label>
+        <select id="cmp-goal">
+          <option>Chọn sản phẩm ít calo nhất</option>
+          <option>Chọn sản phẩm nhiều protein nhất</option>
+          <option>Phù hợp người tiểu đường</option>
+          <option>Phù hợp người giảm cân</option>
+          <option>Phù hợp người tập gym</option>
+          <option>Tổng quan so sánh đầy đủ</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" id="cmp-btn" onclick="compareProducts()">So sánh bằng AI</button>
+      <div id="cmp-result" style="margin-top:12px;font-size:13px;line-height:1.7"></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+// ══ TABS ══
+function goTab(name,btn){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('tab-'+name).classList.add('active');btn.classList.add('active');
+  if(name==='guideline')buildGlList();
+  if(name==='database'){buildDbFilters();renderDb('');}
+  if(name==='tracker')renderTracker();
+  if(name==='sanpham'){buildVNFilters();renderVN('');}
+}
+
+// ══ API KEY ══
+function getKey(){return localStorage.getItem('gk')||'';}
+function saveKey(){
+  var v=document.getElementById('gk-inp').value.trim();
+  if(!v.startsWith('AIza')){alert('Key phải bắt đầu bằng AIza');return;}
+  localStorage.setItem('gk',v);closeKeyModal();renderKeySt();
+}
+function closeKeyModal(){document.getElementById('gk-modal').style.display='none';}
+function openKeyModal(){document.getElementById('gk-modal').style.display='flex';}
+function delKey(){if(confirm('Xoá API key?')){localStorage.removeItem('gk');renderKeySt();}}
+function renderKeySt(){
+  var k=getKey(),el=document.getElementById('gk-st');
+  if(!el)return;
+  el.innerHTML=k
+    ?'<span style="color:#0F6E56">✓ '+k.slice(0,8)+'...</span> <button onclick="delKey()" style="font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid #e0e0e0;background:#fff;cursor:pointer;margin-left:6px">Xoá</button>'
+    :'<span style="color:#e24b4a">✗ Chưa có key</span> <button onclick="openKeyModal()" style="font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid #1D9E75;background:#E1F5EE;color:#0F6E56;cursor:pointer;margin-left:6px">Thêm key</button>';
+}
+// ══ API — Gọi thẳng Gemini 2.5 Flash ══
+async function callAI(contents,system,tools,_retry){
+  var k=getKey();
+  if(!k){openKeyModal();return{err:'⚠️ Vui lòng nhập Gemini API key!'};}
+  system=system||'Bạn là chuyên gia dinh dưỡng người Việt. Trả lời bằng tiếng Việt, ngắn gọn, thực tế.';
+  var body={contents:contents,systemInstruction:{parts:[{text:system}]}};
+  if(tools)body.tools=tools;
+  try{
+    var res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+k,
+      {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    var data=await res.json();
+    if(res.status===429){
+      if(!_retry){await new Promise(function(r){setTimeout(r,3000);});return callAI(contents,system,tools,true);}
+      return{err:'⚠️ API đang bận. Chờ 30 giây rồi thử lại.'};
+    }
+    if(res.status===403){localStorage.removeItem('gk');openKeyModal();return{err:'❌ API key không hợp lệ.'};}
+    if(!res.ok)return{err:'❌ Lỗi: '+(data.error&&data.error.message||'Không xác định')};
+    return{
+      text:data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text||'',
+      meta:data.candidates&&data.candidates[0]
+    };
+  }catch(e){return{err:'❌ Lỗi kết nối!'};}}
+
+function md(t){
+  return t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^### (.*)/gm,'<p style="font-weight:600;color:#0F6E56;margin:10px 0 4px;font-size:13px">$1</p>')
+    .replace(/^## (.*)/gm,'<p style="font-weight:600;color:#0a4d3a;margin:12px 0 4px;font-size:14px">$1</p>')
+    .replace(/^\* (.*)/gm,'<div style="display:flex;gap:6px;margin:2px 0;font-size:13px"><span style="color:#1D9E75;flex-shrink:0">•</span><span>$1</span></div>')
+    .replace(/^- (.*)/gm,'<div style="display:flex;gap:6px;margin:2px 0;font-size:13px"><span style="color:#1D9E75;flex-shrink:0">•</span><span>$1</span></div>')
+    .replace(/\n/g,'<br>');
+}
+
+function renderSources(meta){
+  var chunks=meta&&meta.groundingMetadata&&meta.groundingMetadata.groundingChunks||[];
+  if(!chunks.length)return'';
+  return'<div style="margin-top:10px;padding-top:8px;border-top:1px solid #eee"><p style="font-size:11px;color:#aaa;margin-bottom:6px">Nguồn:</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+
+    chunks.slice(0,5).map(function(c){return'<a href="'+(c.web&&c.web.uri||'#')+'" target="_blank" class="gl-source-chip">'+(c.web&&c.web.title||'Nguồn')+'</a>';}).join('')+
+    '</div></div>';
+}
+
+// ══ CHAT ══
+var chatHistory=[];
+async function sendChat(){
+  var inp=document.getElementById('chat-inp'),box=document.getElementById('chat-box');
+  var q=inp.value.trim();if(!q)return;inp.value='';
+  box.innerHTML+='<div class="msg user fade-up"><div class="bubble user">'+q+'</div></div>';
+  box.innerHTML+='<div class="msg fade-up" id="typing"><div class="msg-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg></div><div class="bubble ai" style="color:#aaa">Đang suy nghĩ...</div></div>';
+  box.scrollTop=box.scrollHeight;
+  chatHistory.push({role:'user',parts:[{text:q}]});
+  var res=await callAI(chatHistory);
+  var text=res.err||res.text;
+  if(!res.err)chatHistory.push({role:'model',parts:[{text:res.text}]});
+  var t=document.getElementById('typing');
+  if(t)t.outerHTML='<div class="msg fade-up"><div class="msg-avatar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12s1 2 4 2 4-2 4-2"/></svg></div><div class="bubble ai">'+md(text)+'</div></div>';
+  box.scrollTop=box.scrollHeight;
+}
+function quickAsk(q){document.getElementById('chat-inp').value=q;sendChat();}
+
+// ══ BMI ══
+function tinhBMI(){
+  var can=+document.getElementById('f-can').value,cao=+document.getElementById('f-cao').value;
+  var tuoi=+document.getElementById('f-tuoi').value,gt=document.getElementById('f-gt').value;
+  var vd=document.getElementById('f-vd').value;
+  if(!can||!cao||!tuoi){alert('Vui lòng nhập đủ thông tin!');return;}
+  var m=cao/100,bmi=(can/(m*m)).toFixed(1);
+  var bmr=gt==='nam'?10*can+6.25*cao-5*tuoi+5:10*can+6.25*cao-5*tuoi-161;
+  var heso={it:1.2,nhe:1.375,vua:1.55,nhieu:1.725};
+  var tdee=Math.round(bmr*heso[vd]);
+  var st=bmi<18.5?'Thiếu cân':bmi<25?'Bình thường ✓':bmi<30?'Thừa cân':'Béo phì';
+  var sc=bmi<18.5?'#378ADD':bmi<25?'#1D9E75':bmi<30?'#BA7517':'#E24B4A';
+  document.getElementById('r-bmi').textContent=bmi;
+  document.getElementById('r-bmi-st').textContent=st;document.getElementById('r-bmi-st').style.color=sc;
+  document.getElementById('r-tdee').textContent=tdee.toLocaleString();
+  document.getElementById('r-giam').textContent=(tdee-500).toLocaleString()+' kcal';
+  document.getElementById('r-tang').textContent=(tdee+500).toLocaleString()+' kcal';
+  document.getElementById('bmi-result').style.display='block';
+  document.getElementById('td-calo').value=tdee-500;
+}
+
+// ══ MENU ══
+async function taoThucDon(){
+  var calo=document.getElementById('td-calo').value,mt=document.getElementById('td-mt').value;
+  var diung=document.getElementById('td-diung').value||'không có';
+  var btn=document.getElementById('td-btn'),result=document.getElementById('td-result');
+  if(!calo){alert('Vui lòng nhập mục tiêu calo!');return;}
+  btn.textContent='⏳ AI đang tạo...';btn.disabled=true;result.innerHTML='';
+  var prompt='Tạo thực đơn 1 ngày cho người Việt Nam:\n- Mục tiêu calo: '+calo+' kcal\n- Mục tiêu: '+mt+'\n- Không ăn được: '+diung+'\nTrả về CHỈ JSON thuần túy:\n{"saSang":{"ten":"...","calo":0,"moTa":"..."},"buaTrua":{"ten":"...","calo":0,"moTa":"..."},"buaToi":{"ten":"...","calo":0,"moTa":"..."},"buaPhu":{"ten":"...","calo":0,"moTa":"..."}}';
+  var res=await callAI([{role:'user',parts:[{text:prompt}]}],'Bạn là chuyên gia dinh dưỡng. Chỉ trả về JSON thuần túy.');
+  try{
+    var text=res.err||res.text;
+    if(res.err){result.innerHTML='<p style="color:#e24b4a;font-size:13px;margin-top:10px">'+text+'</p>';return;}
+    text=text.replace(/```json|```/g,'').trim();
+    var s=text.indexOf('{'),e=text.lastIndexOf('}');
+    if(s>=0&&e>s)text=text.substring(s,e+1);
+    var menu=JSON.parse(text);
+    var buas=[['Bữa sáng','saSang'],['Bữa trưa','buaTrua'],['Bữa tối','buaToi'],['Bữa phụ','buaPhu']];
+    var total=0,html='<div class="meal-grid">';
+    buas.forEach(function(b){var item=menu[b[1]]||{};total+=(item.calo||0);html+='<div class="meal-item fade-up"><div class="meal-label">'+b[0]+'</div><div class="meal-name">'+(item.ten||'—')+'</div><div class="meal-info">'+(item.calo||0)+' kcal — '+(item.moTa||'')+'</div></div>';});
+    html+='<div class="meal-total"><span style="font-size:13px;color:#888">Tổng calo</span><span>'+total.toLocaleString()+' kcal</span></div></div>';
+    result.innerHTML=html;
+  }catch(e){result.innerHTML='<p style="color:#e24b4a;font-size:13px;margin-top:10px">Lỗi tạo thực đơn. Thử lại nhé!</p>';}
+  btn.textContent='Tạo thực đơn bằng AI';btn.disabled=false;
+}
+
+// ══ TRACKER — Tra calo tự động ══
+async function autoLookupCalo(){
+  var ten=document.getElementById('nk-lookup-inp').value.trim();
+  var hint=document.getElementById('nk-lookup-result'),sugg=document.getElementById('nk-lookup-sugg');
+  if(!ten){alert('Vui lòng nhập tên món ăn!');return;}
+  hint.className='lookup-hint loading';hint.textContent='⏳ Đang tra cứu "'+ten+'"...';sugg.innerHTML='';
+
+  // Bước 1: USDA FoodData Central (miễn phí, không cần key)
+  try{
+    var r=await fetch('https://api.nal.usda.gov/fdc/v1/foods/search?query='+encodeURIComponent(ten)+'&api_key=DEMO_KEY&dataType=SR%20Legacy,Foundation&pageSize=4');
+    var data=await r.json();
+    if(data.foods&&data.foods.length>0){
+      var food=data.foods[0];
+      var energy=food.foodNutrients&&food.foodNutrients.find(function(n){return n.nutrientName==='Energy'&&n.unitName==='KCAL';});
+      if(energy&&energy.value>0){
+        var kcal=Math.round(energy.value);
+        document.getElementById('nk-ten').value=ten;
+        document.getElementById('nk-calo').value=kcal;
+        hint.className='lookup-hint ok';
+        hint.textContent='✓ USDA: '+food.description.substring(0,40)+'... — '+kcal+' kcal/100g';
+        if(data.foods.length>1){
+          sugg.innerHTML='<span style="font-size:11px;color:#aaa;margin-right:4px">Lựa chọn khác:</span>'+
+            data.foods.slice(1,4).map(function(f){
+              var e2=f.foodNutrients&&f.foodNutrients.find(function(n){return n.nutrientName==='Energy'&&n.unitName==='KCAL';});
+              var k2=e2?Math.round(e2.value):0;
+              if(!k2)return'';
+              return'<button class="pill" style="font-size:11px" onclick="fillTracker(\''+f.description.substring(0,25).replace(/'/g,"\\'")+'\','+k2+')">'+f.description.substring(0,20)+'... ('+k2+' kcal)</button>';
+            }).join('');
+        }
+        return;
+      }
+    }
+  }catch(e){}
+
+  // Bước 2: Gemini AI ước tính
+  hint.textContent='⏳ USDA không tìm thấy, đang hỏi Gemini AI...';
+  var res=await callAI(
+    [{role:'user',parts:[{text:'Món ăn/thực phẩm "'+ten+'" (phổ biến tại Việt Nam) có khoảng bao nhiêu kcal trên 100g?\nChỉ trả lời format: KCAL|Ghi chú\nVí dụ: 130|Cơm trắng nấu chín\nNếu không biết chắc hãy ước tính hợp lý.'}]}],
+    'Bạn là chuyên gia dinh dưỡng. Trả lời ngắn gọn theo format yêu cầu.'
+  );
+  if(!res.err&&res.text){
+    var parts=res.text.trim().split('|');
+    var kcal=parseInt(parts[0]);
+    if(kcal>0){
+      document.getElementById('nk-ten').value=ten;
+      document.getElementById('nk-calo').value=kcal;
+      hint.className='lookup-hint ok';
+      hint.textContent='✓ Gemini AI ước tính: ~'+kcal+' kcal/100g'+(parts[1]?' — '+parts[1]:'');
+      return;
+    }
+  }
+  hint.className='lookup-hint err';
+  hint.textContent='❌ Không tra được. Vui lòng nhập thủ công bên dưới.';
+}
+
+function fillTracker(ten,calo){
+  document.getElementById('nk-ten').value=ten;
+  document.getElementById('nk-calo').value=calo;
+  document.getElementById('nk-lookup-result').className='lookup-hint ok';
+  document.getElementById('nk-lookup-result').textContent='✓ Đã chọn: '+ten+' — '+calo+' kcal/100g';
+}
+
+function themMon(){
+  var ten=document.getElementById('nk-ten').value.trim(),calo=+document.getElementById('nk-calo').value;
+  if(!ten||!calo){alert('Nhập tên món và calo!');return;}
+  var nk=JSON.parse(localStorage.getItem('nhatKy')||'[]');
+  nk.push({ten:ten,calo:calo,gio:new Date().toLocaleTimeString('vi',{hour:'2-digit',minute:'2-digit'})});
+  localStorage.setItem('nhatKy',JSON.stringify(nk));
+  document.getElementById('nk-ten').value='';document.getElementById('nk-calo').value='';
+  document.getElementById('nk-lookup-result').className='lookup-hint';
+  renderTracker();
+}
+function renderTracker(){
+  var nk=JSON.parse(localStorage.getItem('nhatKy')||'[]');
+  var tong=nk.reduce(function(s,b){return s+b.calo;},0);
+  var list=document.getElementById('nk-list'),total=document.getElementById('nk-total');
+  if(!nk.length){list.innerHTML='<p style="text-align:center;color:#ccc;font-size:13px;padding:16px 0">Chưa có món nào hôm nay</p>';total.style.display='none';return;}
+  list.innerHTML=nk.map(function(b,i){return'<div class="tracker-row"><span class="tracker-time">'+b.gio+'</span><span class="tracker-name">'+b.ten+'</span><span class="tracker-calo">'+b.calo+' kcal</span><button class="tracker-del" onclick="xoaMon('+i+')">×</button></div>';}).join('');
+  document.getElementById('nk-sum').textContent=tong.toLocaleString()+' kcal';
+  total.style.display='flex';
+}
+function xoaMon(i){var nk=JSON.parse(localStorage.getItem('nhatKy')||'[]');nk.splice(i,1);localStorage.setItem('nhatKy',JSON.stringify(nk));renderTracker();}
+function xoaNhatKy(){if(confirm('Xoá toàn bộ nhật ký hôm nay?')){localStorage.removeItem('nhatKy');renderTracker();}}
+
+// ══ GUIDELINE ══
+var GL=[
+  {ten:'WHO — Chế độ ăn lành mạnh',nam:'2023',nd:'• Trái cây & rau: ≥ 400g/ngày\n• Đường tự do: < 10% tổng năng lượng\n• Muối: < 5g/ngày\n• Chất béo bão hoà: < 10%\n• Trans fat: < 1%',link:'https://www.who.int/news-room/fact-sheets/detail/healthy-diet'},
+  {ten:'Harvard Healthy Eating Plate',nam:'2023',nd:'• 1/2 đĩa: rau và trái cây đa dạng\n• 1/4 đĩa: ngũ cốc nguyên hạt\n• 1/4 đĩa: protein lành mạnh (cá, gà, đậu)\n• Dầu lành mạnh: ô-liu, canola\n• Nước là đồ uống chính',link:'https://www.hsph.harvard.edu/nutritionsource/healthy-eating-plate/'},
+  {ten:'Dietary Guidelines for Americans',nam:'2020–2025',nd:'• Đường thêm: < 10% tổng calo\n• Natri: < 2.300mg/ngày\n• Rượu: ≤ 1 ly/ngày (nữ), ≤ 2 ly/ngày (nam)',link:'https://www.dietaryguidelines.gov/'},
+  {ten:'EAT-Lancet — Chế độ ăn hành tinh',nam:'2019',nd:'• Protein thực vật chủ đạo: đậu, hạt\n• Thịt đỏ: tối đa 98g/tuần\n• Rau & trái cây: 500g/ngày',link:'https://eatforum.org/eat-lancet-commission/'},
+  {ten:'EFSA — Khuyến nghị Châu Âu',nam:'2022',nd:'• Chất xơ: 25g/ngày\n• Vitamin D: 15μg/ngày\n• Omega-3: 250mg/ngày\n• Nước: 2.0L/ngày (nữ), 2.5L/ngày (nam)',link:'https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values'},
+];
+function buildGlList(){
+  var c=document.getElementById('gl-list-content');if(c.innerHTML)return;
+  c.innerHTML=GL.map(function(g,i){return'<div class="gl-item"><div class="gl-item-head" onclick="toggleGl('+i+')"><div><span style="font-size:13px;font-weight:500">'+g.ten+'</span><span style="font-size:11px;margin-left:8px;padding:2px 8px;border-radius:20px;background:#f0f0f0;color:#888">'+g.nam+'</span></div><span id="gl-arr-'+i+'" style="font-size:10px;color:#ccc;transition:transform .2s">▼</span></div><div class="gl-item-body" id="gl-body-'+i+'">'+g.nd+'<div style="margin-top:10px;padding-top:8px;border-top:1px solid #eee;display:flex;gap:10px"><a href="'+g.link+'" target="_blank" style="font-size:11px;color:#1D9E75;text-decoration:none">Xem nguồn →</a><button onclick="glFromList(\''+g.ten+'\')" style="font-size:11px;padding:3px 10px;background:#1D9E75;color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:inherit">Hỏi AI</button></div></div></div>';}).join('');
+}
+function toggleGl(i){var b=document.getElementById('gl-body-'+i),a=document.getElementById('gl-arr-'+i),o=b.classList.contains('open');b.classList.toggle('open',!o);a.style.transform=o?'':'rotate(180deg)';}
+function glFromList(ten){glSwitch('search',document.querySelector('.gl-tab-btn'));document.getElementById('gl-q').value='Phân tích ứng dụng thực tế của '+ten+' cho người Việt Nam';searchGL();}
+function glSwitch(name,btn){
+  document.querySelectorAll('.gl-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.gl-tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('gl-'+name).classList.add('active');btn.classList.add('active');
+  if(name==='list')buildGlList();
+}
+function glQuick(q){document.getElementById('gl-q').value=q;searchGL();}
+
+async function searchGL(){
+  var q=document.getElementById('gl-q').value.trim();if(!q)return;
+  var btn=document.getElementById('gl-btn'),res=document.getElementById('gl-result'),src=document.getElementById('gl-sources');
+  btn.textContent='⏳ Đang tìm...';btn.disabled=true;
+  res.innerHTML='<div style="color:#aaa;font-size:13px;padding:16px;text-align:center">⏳ Đang tìm kiếm guideline...</div>';src.innerHTML='';
+  var data=await callAI(
+    [{role:'user',parts:[{text:q+'\n\nTìm thông tin mới nhất, nêu rõ nguồn và năm.'}]}],
+    'Bạn là chuyên gia dinh dưỡng. Ưu tiên WHO, Harvard, DGA, EAT-Lancet, EFSA. Nêu năm và số liệu cụ thể. Tiếng Việt.',
+    [{googleSearch:{}}]
+  );
+  if(data.err)res.innerHTML='<span style="color:#e24b4a;font-size:13px">'+data.err+'</span>';
+  else{res.innerHTML=md(data.text||'Không có kết quả.');src.innerHTML=renderSources(data.meta);}
+  btn.textContent='Tìm';btn.disabled=false;
+}
+
+// ══ TỰ ĐỘNG CẬP NHẬT GUIDELINE ══
+async function autoUpdateGL(){
+  var btn=document.getElementById('gl-update-btn'),res=document.getElementById('gl-update-result');
+  btn.textContent='⏳ Đang tìm kiếm...';btn.disabled=true;
+  res.innerHTML='<div style="color:#aaa;font-size:13px;padding:12px;text-align:center">⏳ Gemini AI đang tìm kiếm guideline mới nhất 2024–2025...</div>';
+  var data=await callAI(
+    [{role:'user',parts:[{text:'Tìm các cập nhật guideline dinh dưỡng quan trọng nhất năm 2024-2025 từ: WHO, Harvard T.H. Chan, Dietary Guidelines for Americans, ADA (American Diabetes Association), ESC/EAS. Liệt kê những thay đổi hoặc khuyến nghị mới đáng chú ý nhất, có số liệu cụ thể và tên guideline. Tiếng Việt.'}]}],
+    'Bạn là chuyên gia dinh dưỡng cập nhật guideline quốc tế mới nhất. Trả lời bằng tiếng Việt, rõ ràng và có số liệu cụ thể.',
+    [{googleSearch:{}}]
+  );
+  if(data.err)res.innerHTML='<div style="background:#FCEBEB;border-radius:10px;padding:12px;font-size:13px;color:#791F1F">'+data.err+'</div>';
+  else res.innerHTML='<div style="background:#f0faf5;border-radius:12px;padding:14px;border:1px solid #e8f5ee;font-size:13px;line-height:1.7">'+md(data.text)+'</div>'+renderSources(data.meta);
+  btn.textContent='🔄 Cập nhật ngay';btn.disabled=false;
+}
+
+async function updateByTopic(topic){
+  var res=document.getElementById('gl-update-result');
+  res.innerHTML='<div style="color:#aaa;font-size:13px;padding:12px;text-align:center">⏳ Đang tìm guideline về "'+topic+'"...</div>';
+  var data=await callAI(
+    [{role:'user',parts:[{text:'Tìm guideline và khuyến nghị dinh dưỡng mới nhất năm 2024-2025 về: '+topic+'. Nêu tổ chức, năm, số liệu cụ thể và điểm mới nhất. Tiếng Việt.'}]}],
+    'Bạn là chuyên gia dinh dưỡng. Tóm tắt guideline mới nhất bằng tiếng Việt.',
+    [{googleSearch:{}}]
+  );
+  if(data.err)res.innerHTML='<div style="background:#FCEBEB;border-radius:10px;padding:12px;font-size:13px;color:#791F1F">'+data.err+'</div>';
+  else res.innerHTML='<div style="background:#f0faf5;border-radius:12px;padding:14px;border:1px solid #e8f5ee;font-size:13px;line-height:1.7">'+md(data.text)+'</div>'+renderSources(data.meta);
+}
+
+async function readLink(){
+  var url=document.getElementById('gl-url').value.trim(),q=document.getElementById('gl-lq').value.trim();
+  var btn=document.getElementById('gl-link-btn'),res=document.getElementById('gl-link-result');
+  if(!url){alert('Vui lòng dán link!');return;}
+  btn.textContent='⏳ AI đang đọc...';btn.disabled=true;res.innerHTML='';
+  var prompt=q?'Đọc nội dung tại: '+url+'\n\nCâu hỏi: '+q+'\nTrả lời tiếng Việt.':'Tóm tắt điểm chính về dinh dưỡng từ: '+url+'\nTiếng Việt, gạch đầu dòng.';
+  var data=await callAI([{role:'user',parts:[{text:prompt}]}],'Bạn là chuyên gia dinh dưỡng. Tóm tắt bằng tiếng Việt.',[{googleSearch:{}}]);
+  res.innerHTML='<div style="background:#f0faf5;border-radius:10px;padding:14px;border:1px solid #e8f5ee">'+md(data.err||data.text)+'</div>';
+  btn.textContent='AI đọc & tóm tắt';btn.disabled=false;
+}
+
+// ══ DATABASE — 14 BỆNH LÝ ══
+var DB=[
+  {ten:'Suy thận cấp',en:'Acute Kidney Injury (AKI)',nhom:'Thận - Niệu',mau:{bg:'#E6F1FB',tc:'#0C447C'},keys:['suy thận cấp','aki'],stats:['25–35 kcal/kg','0.8–1.5g/kg protein','Theo chỉ định'],nt:['Năng lượng 25–35 kcal/kg/ngày','Protein 0.8g/kg khi chưa lọc máu; 1.5g/kg khi lọc máu','Theo dõi chặt cân bằng dịch','Kiểm soát điện giải: kali, phospho, natri','Nuôi ăn đường ruột sớm nếu có thể'],nd:['Gạo trắng, bún, mì (ít kali)','Táo, lê, nho (trái cây ít kali)','Bắp cải, dưa leo, giá đỗ (luộc kỹ)','Dầu thực vật bổ sung năng lượng','Lòng trắng trứng (ít phospho)'],nhc:['Chuối, khoai lang, rau xanh đậm (nhiều kali)','Sữa, phô mai, nội tạng (nhiều phospho)','Muối và natri khi có phù','Protein quá cao khi chưa lọc máu','Rượu bia, thức ăn nhanh'],gl:['KDIGO AKI Guidelines 2012 (updated 2024)','ESPEN Guidelines on Clinical Nutrition in AKI','Hướng dẫn điều trị AKI — Bộ Y tế Việt Nam']},
+  {ten:'Bệnh thận mạn',en:'Chronic Kidney Disease (CKD)',nhom:'Thận - Niệu',mau:{bg:'#E6F1FB',tc:'#0C447C'},keys:['bệnh thận mạn','ckd','suy thận mạn'],stats:['25–35 kcal/kg','0.6–0.8g/kg protein','< 2g natri/ngày'],nt:['Protein 0.6–0.8g/kg/ngày (giai đoạn bảo tồn)','Năng lượng 25–35 kcal/kg/ngày','Giảm muối < 2g natri/ngày','Kiểm soát kali và phospho theo xét nghiệm','Ưu tiên protein thực vật hơn động vật'],nd:['Gạo trắng, bún, mì (ít kali hơn ngũ cốc nguyên hạt)','Trứng, cá biển, thịt nạc (lượng vừa phải)','Dầu ô-liu, dầu hạt cải','Rau luộc bỏ nước (giảm kali)','ONS chuyên biệt: Nepro, Nutricare Kidney'],nhc:['Chuối, khoai, cam, cà chua đặc (nhiều kali)','Sữa, phô mai, nội tạng (nhiều phospho)','Muối, nước mắm, mắm tôm, đồ hộp','Protein động vật quá nhiều','Thảo dược, thuốc nam không rõ nguồn'],gl:['KDIGO 2024 Clinical Practice Guidelines for CKD','ESPEN Guidelines on Clinical Nutrition in CKD','Hội Thận học Việt Nam']},
+  {ten:'Bệnh thận mạn giai đoạn cuối',en:'End-Stage Renal Disease (ESRD)',nhom:'Thận - Niệu',mau:{bg:'#E6F1FB',tc:'#0C447C'},keys:['esrd','lọc máu','chạy thận','thận giai đoạn 5'],stats:['25–35 kcal/kg','1.0–1.2g/kg protein','< 2g natri/ngày'],nt:['Protein 1.0–1.2g/kg/ngày (lọc máu chu kỳ)','50% protein giá trị sinh học cao','Kiểm soát dịch giữa các lần lọc','Kiểm soát chặt kali, phospho, natri','Chia đều protein các bữa trong ngày'],nd:['Thịt gà nạc, cá, trứng, đậu hũ','Cơm, bún, mì (đã kiểm soát kali)','Dầu ô-liu, cá béo omega-3','ONS: Nepro 1 Gold, Fresubin Renal','Rau luộc bỏ nước giảm kali'],nhc:['Chuối, cam, khoai lang, sô-cô-la (kali cao)','Sữa, phô mai, nội tạng, các loại đậu (phospho)','Muối và thực phẩm mặn','Nước uống vượt giới hạn','Rượu bia'],gl:['KDIGO 2024 Guidelines for ESRD','NKF-KDOQI Nutrition Guidelines for Hemodialysis (2020)','ESPEN Clinical Nutrition in CKD (2024)']},
+  {ten:'Tăng huyết áp',en:'Hypertension',nhom:'Tim mạch',mau:{bg:'#FCEBEB',tc:'#791F1F'},keys:['tăng huyết áp','huyết áp cao','hypertension'],stats:['< 2g natri/ngày','13–20% protein','Chất xơ ≥ 25g'],nt:['Giảm muối < 2.000mg natri/ngày','Tăng rau xanh, trái cây tươi (giàu kali)','Giảm chất béo bão hòa < 7%','BMI mục tiêu 18.5–22.9','Áp dụng chế độ DASH — giảm 8–14 mmHg'],nd:['Rau xanh, trái cây tươi (kali, chất xơ)','Gạo lứt, yến mạch, lúa mạch','Sữa ít béo, sữa chua không đường','Đậu, hạt không muối (hạnh nhân, óc chó)','Cá béo omega-3 (2–3 lần/tuần)'],nhc:['Thức ăn chế biến sẵn, đồ hộp, dưa muối','Nội tạng, da, mỡ động vật','Đồ ngọt, nước ngọt có gas','Rượu bia: nam ≤ 2 đơn vị/ngày','Cà phê đậm đặc nếu gây tăng HA'],gl:['ESC/ESH Guidelines for Hypertension (2023)','DASH Diet Guidelines — NHLBI','Hội Tim mạch Việt Nam (2023)']},
+  {ten:'Suy tim',en:'Heart Failure',nhom:'Tim mạch',mau:{bg:'#FCEBEB',tc:'#791F1F'},keys:['suy tim','heart failure','khó thở'],stats:['< 2g muối/ngày','1.1–1.4g/kg protein','1.5–2L nước/ngày'],nt:['Muối < 2g/ngày — bắt buộc mọi bệnh nhân','Kiểm soát nước 1.5–2L/ngày khi có phù','Tránh rượu bia hoàn toàn','Phòng ngừa suy kiệt cơ (cardiac cachexia)','Ăn nhiều bữa nhỏ nếu khó thở'],nd:['Rau xanh, trái cây tươi (ít natri)','Gạo lứt, yến mạch','Cá giàu omega-3 (2–3 lần/tuần)','Đậu, hạt, dầu ô-liu','Thịt gà nạc, cá, đậu hũ'],nhc:['Muối, mắm, nước chấm, đồ hộp, dưa muối','Rượu bia — tuyệt đối tránh','Nước uống quá nhiều khi phù nặng','Caffeine gây hồi hộp','Chất béo bão hòa, trans fat'],gl:['ESC Guidelines for Heart Failure (2021)','ACC/AHA Heart Failure Guidelines (2022)','ESPEN Clinical Nutrition in Heart Failure (2022)']},
+  {ten:'Viêm tụy',en:'Pancreatitis',nhom:'Gan - Mật - Tụy',mau:{bg:'#FAECE7',tc:'#712B13'},keys:['viêm tụy','pancreatitis'],stats:['25–35 kcal/kg','1.2–1.5g/kg protein','< 20% chất béo'],nt:['Viêm tụy cấp nhẹ: ăn sớm trong 24–48h','Viêm tụy nặng: nuôi qua ống thông ruột non','Chế độ ăn ít chất béo','Viêm tụy mạn: bổ sung enzyme tụy','Tránh rượu bia hoàn toàn'],nd:['Cháo, cơm nhão, khoai luộc, bánh mì trắng','Ức gà luộc, cá hấp, lòng trắng trứng, đậu hũ','Rau củ hấp mềm: cà rốt, bí, bắp cải','Trái cây ít acid: chuối, táo, lê','Sữa ít béo (giai đoạn ổn định)'],nhc:['Rượu bia — tuyệt đối tránh','Thực phẩm nhiều chất béo: đồ chiên, nước cốt dừa','Thực phẩm cay, nhiều gia vị','Caffeine, đồ uống có gas','Bữa ăn quá lớn'],gl:['AGA Clinical Practice Guidelines: Pancreatitis (2024)','ESPEN Guideline: Clinical Nutrition in Acute Pancreatitis']},
+  {ten:'Xơ gan',en:'Liver Cirrhosis',nhom:'Gan - Mật - Tụy',mau:{bg:'#FAECE7',tc:'#712B13'},keys:['xơ gan','cirrhosis','cổ chướng','báng bụng'],stats:['30–40 kcal/kg','1.2–1.5g/kg protein','4–6 bữa/ngày'],nt:['KHÔNG hạn chế protein (sai lầm phổ biến)','Chia 4–6 bữa nhỏ + bữa khuya giàu carb+protein','Không nhịn ăn > 6 giờ','Hạn chế muối < 2g natri khi có cổ chướng','Bổ sung kẽm, magie, vitamin B, D'],nd:['Protein thực vật: đậu hũ, đậu đen, đậu xanh, hạnh nhân','Cá biển, trứng, thịt gà nạc','Gạo lứt, yến mạch, khoai lang, bí đỏ','Dầu ô-liu, dầu hạt cải','Bữa khuya: sữa chua, cháo đậu xanh'],nhc:['Rượu bia — tuyệt đối tránh (kể cả bia không cồn)','Hải sản sống: hàu, nghêu, ốc','Đậu phộng mốc (Aflatoxin)','Muối khi có cổ chướng','Thuốc nam không rõ nguồn gốc'],gl:['EASL Clinical Practice Guidelines: Cirrhosis (2018)','ESPEN Guideline: Nutrition in Liver Disease (2019)','AASLD Practice Guidance: Cirrhosis (2021)']},
+  {ten:'Gan nhiễm mỡ',en:'Non-Alcoholic Fatty Liver (NAFLD/MASLD)',nhom:'Gan - Mật - Tụy',mau:{bg:'#FAECE7',tc:'#712B13'},keys:['gan nhiễm mỡ','nafld','masld','nash'],stats:['Giảm 7–10% cân','< 30% chất béo','≥ 25g chất xơ/ngày'],nt:['Giảm cân 7–10% cân nặng hiện tại','Giảm 500–1000 kcal/ngày so với nhu cầu','Chế độ Địa Trung Hải — hiệu quả nhất với NAFLD','Hạn chế fructose và đường tinh luyện','Tập 150–300 phút/tuần cường độ vừa'],nd:['Rau xanh đa dạng ≥ 400g/ngày','Việt quất, dâu tây, táo, lê, bưởi','Gạo lứt, yến mạch, lúa mạch','Cá hồi, cá thu, cá ngừ (2–3 lần/tuần)','Dầu ô-liu, hạt, bơ avocado'],nhc:['Nước ngọt, nước trái cây hộp, bánh kẹo (fructose)','Rượu bia','Đồ chiên rán, thức ăn nhanh','Cơm trắng nhiều, bánh mì trắng','Thịt đỏ mỡ, nội tạng'],gl:['AASLD Practice Guidance on NAFLD/MASLD (2023)','EASL Clinical Practice Guidelines for NAFLD (2016)','AACE Clinical Practice Guideline for NAFLD (2022)']},
+  {ten:'Suy gan cấp',en:'Acute Liver Failure (ALF)',nhom:'Gan - Mật - Tụy',mau:{bg:'#FAECE7',tc:'#712B13'},keys:['suy gan cấp','acute liver failure','suy gan'],stats:['30–35 kcal/kg','1.2–1.5g/kg protein','Bữa khuya bắt buộc'],nt:['Nuôi ăn đường ruột sớm (trong 24h)','Đảm bảo đủ năng lượng và protein','Bữa khuya giàu carb + protein','Không hạn chế protein (trừ bệnh não gan)','Bổ sung BCAA nếu có bệnh não gan'],nd:['Thịt nạc, trứng, sữa, cá, đậu hũ','Gạo lứt, khoai lang, ngũ cốc nguyên hạt','Dầu ô-liu, cá hồi, cá thu (omega-3)','ONS: Fresubin Liver, Aminoleban Oral','Rau xanh, trái cây tươi'],nhc:['Rượu bia — tuyệt đối tránh','Đồ chiên rán, chất béo bão hòa','Muối khi có cổ chướng','Thuốc nam, thảo dược không rõ nguồn','Thực phẩm cay, nhiều gia vị'],gl:['EASL Clinical Practical Guidelines – ALF (2017)','ESPEN Practical Guideline: Nutrition in Liver Disease (2020)']},
+  {ten:'Đái tháo đường',en:'Diabetes Mellitus',nhom:'Rối loạn chuyển hóa',mau:{bg:'#FAEEDA',tc:'#633806'},keys:['đái tháo đường','tiểu đường','diabetes','đường huyết','hba1c'],stats:['45–60% carb','15–20% protein','25–30g chất xơ/ngày'],nt:['Chia 4–6 bữa nhỏ, ăn đúng giờ, không bỏ bữa','Kiểm soát tổng lượng carb mỗi bữa','Ưu tiên thực phẩm GI thấp','Chất xơ 25–30g/ngày giúp ổn định đường huyết','Giảm 5% cân nặng cải thiện HbA1c rõ rệt'],nd:['Gạo lứt, yến mạch, khoai lang luộc (GI thấp)','Rau xanh ≥ 300g/ngày','Ổi, táo, lê, bưởi, dâu tây (GI thấp)','Cá, thịt gà nạc, đậu hũ, trứng, sữa không đường','Dầu ô-liu, hạnh nhân, óc chó, bơ'],nhc:['Cơm trắng, bún, phở, bánh mì trắng (GI cao)','Đường, kẹo, nước ngọt, trà sữa','Chuối, xoài chín, mít, sầu riêng, nhãn','Đồ chiên rán (tăng đề kháng insulin)','Rượu bia (gây mất kiểm soát đường huyết)'],gl:['ADA Standards of Medical Care in Diabetes (2024)','Hướng dẫn điều trị ĐTĐ type 2 — Bộ Y tế VN (2023)']},
+  {ten:'Rối loạn mỡ máu',en:'Dyslipidemia',nhom:'Rối loạn chuyển hóa',mau:{bg:'#FAEEDA',tc:'#633806'},keys:['mỡ máu','cholesterol','lipid','triglyceride','ldl'],stats:['< 7% béo bão hòa','10–25g xơ hòa tan','< 200mg cholesterol/ngày'],nt:['Giảm chất béo bão hòa < 7% tổng năng lượng','Tăng omega-3, omega-6, omega-9','Chất xơ hòa tan 10–25g/ngày (giảm LDL)','Giảm cân nếu thừa cân','Tập thể dục giúp tăng HDL'],nd:['Cá hồi, cá thu, cá ngừ (omega-3, 2–3 lần/tuần)','Dầu ô-liu extra virgin, dầu hạt cải','Rau xanh, trái cây, ngũ cốc nguyên hạt','Đậu xanh, đậu đen, đậu nành (xơ hòa tan)','Hạnh nhân, óc chó, hạt chia'],nhc:['Thịt đỏ mỡ, nội tạng: gan, óc, tim','Bơ, mỡ động vật, cream, phô mai béo','Đồ chiên rán, trans fat','Trứng: không quá 3–4 quả/tuần nếu LDL cao','Rượu bia (tăng triglyceride)'],gl:['ACC/AHA Guideline on Blood Cholesterol (2019)','ESC/EAS Guidelines for Dyslipidaemias (2019)','Bộ Y tế VN (2023)']},
+  {ten:'Bất dung nạp Lactose',en:'Lactose Intolerance',nhom:'Dị ứng - Bất dung nạp',mau:{bg:'#EEEDFE',tc:'#3C3489'},keys:['lactose','bất dung nạp','lactase'],stats:['12–18g lactose/ngày','1000–1200mg canxi','Bình thường'],nt:['Giới hạn lactose ở mức cá nhân (không cần loại bỏ hoàn toàn)','Uống sữa cùng bữa ăn giúp giảm triệu chứng','Chia nhỏ lượng sữa trong ngày','Canxi đủ 1.000–1.200mg/ngày từ nguồn khác','Thử nghiệm ngưỡng dung nạp cá nhân'],nd:['Sữa không lactose: TH True Milk, Vinamilk Canxi+','Sữa chua, kefir (vi khuẩn lactic tiêu lactose)','Phô mai cứng: parmesan, cheddar (ít lactose)','Đậu hũ, cá hộp có xương, rau cải (canxi)','Sữa đậu nành, hạnh nhân, yến mạch (canxi)'],nhc:['Sữa tươi nguyên kem (lactose cao nhất)','Kem, sữa đặc, bánh kem nhiều sữa','Lactose ẩn: bánh mì, xúc xích, một số thuốc','Đọc nhãn: milk solids, whey, curds'],gl:['ACG Clinical Guideline: Lactose Intolerance (2022)','NIH Consensus Development Conference (2010)']},
+  {ten:'Dị ứng Gluten (Celiac)',en:'Celiac Disease',nhom:'Dị ứng - Bất dung nạp',mau:{bg:'#EEEDFE',tc:'#3C3489'},keys:['gluten','celiac','lúa mì','nhạy cảm gluten'],stats:['Không gluten suốt đời','Protein từ nguồn khác','Bổ sung vi chất'],nt:['Loại bỏ hoàn toàn gluten suốt đời','Tránh lúa mì, lúa mạch, lúa mạch đen','Đọc kỹ nhãn, tránh lây nhiễm chéo','Bổ sung sắt, canxi, vitamin B12, D','Dụng cụ nấu ăn riêng'],nd:['Gạo, ngô, khoai, sắn, yến mạch certified GF','Thịt, cá, trứng, đậu hũ (không gluten)','Rau củ, trái cây tươi','Sản phẩm chứng nhận Gluten-Free','Sữa và sản phẩm từ sữa thuần túy'],nhc:['Bánh mì, mì, bún từ lúa mì','Bia, ngũ cốc ăn sáng lúa mạch','Bánh mì đen truyền thống (rye)','Yến mạch thông thường (không phải GF)','Nước tương thông thường, tương miso'],gl:['ESPGHAN Guidelines on Celiac Disease (updated 2020)','ACG Clinical Guidelines: Celiac Disease (2023)']},
+  {ten:'Dị ứng đạm sữa bò',en:"Cow's Milk Protein Allergy (CMPA)",nhom:'Dị ứng - Bất dung nạp',mau:{bg:'#EEEDFE',tc:'#3C3489'},keys:['dị ứng đạm sữa','cmpa','dị ứng sữa bò','casein'],stats:['Loại bỏ hoàn toàn','Protein thay thế','Bổ sung canxi'],nt:['Loại bỏ hoàn toàn đạm sữa bò','Đọc kỹ nhãn: casein, whey, lactalbumin','Tránh sữa ẩn trong bánh mì, xúc xích','Bổ sung canxi và vitamin D','Tái thách thức sau 6–12 tháng (dưới giám sát)'],nd:['Công thức thủy phân sâu (eHF): Nutramigen','Công thức amino acid (AAF): Neocate','Sữa đậu nành, hạnh nhân, yến mạch + canxi','Đậu hũ, cá hộp có xương (canxi)','Thịt, cá, trứng (không chứa đạm sữa)'],nhc:['Mọi sản phẩm từ sữa bò','Thực phẩm chứa casein, whey ẩn','Bánh mì, xúc xích, kẹo sô-cô-la','Sữa dê, sữa cừu (phản ứng chéo cao)'],gl:['ESPGHAN Guidelines on CMPA (updated 2022)','WAO-McMaster Guideline (2023)']},
+];
+
+var dbSel=null,dbNhom='Tất cả',dbTab=0;
+var NHOMS=['Tất cả'].concat((function(){var s=new Set();DB.forEach(function(b){s.add(b.nhom);});return Array.from(s);})());
+function buildDbFilters(){document.getElementById('db-filters').innerHTML=NHOMS.map(function(n){return'<button class="db-filter-btn'+(n===dbNhom?' active':'')+'" onclick="dbSetNhom(\''+n+'\')">'+n+'</button>';}).join('');}
+function dbSetNhom(n){dbNhom=n;dbSel=null;document.getElementById('db-detail').innerHTML='';buildDbFilters();renderDb(document.getElementById('db-search').value);}
+function dbFilter(q){dbSel=null;document.getElementById('db-detail').innerHTML='';renderDb(q);}
+function renderDb(q){
+  var ql=(q||'').toLowerCase().trim();
+  var list=DB.filter(function(b){var mf=dbNhom==='Tất cả'||b.nhom===dbNhom;if(!ql)return mf;return mf&&(b.ten.toLowerCase().includes(ql)||b.en.toLowerCase().includes(ql)||b.keys.some(function(k){return ql.includes(k)||k.includes(ql);}));});
+  var grid=document.getElementById('db-grid');
+  if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;color:#ccc;font-size:13px;padding:20px">Không tìm thấy bệnh lý</div>';return;}
+  grid.innerHTML=list.map(function(b){return'<button class="db-card'+(dbSel===b.ten?' selected':'')+'" onclick="dbView(\''+b.ten.replace(/'/g,"\\'")+'\')"><span class="db-nhom" style="background:'+b.mau.bg+';color:'+b.mau.tc+'">'+b.nhom+'</span><div class="db-ten">'+b.ten+'</div><div class="db-en">'+b.en+'</div></button>';}).join('');
+}
+function dbView(ten){
+  dbSel=ten;dbTab=0;renderDb(document.getElementById('db-search').value);
+  var b=DB.find(function(x){return x.ten===ten;});if(!b)return;
+  renderDbDetail(b);
+  setTimeout(function(){document.getElementById('db-detail').scrollIntoView({behavior:'smooth',block:'nearest'});},80);
+}
+function dbSetTab(i){dbTab=i;var b=DB.find(function(x){return x.ten===dbSel;});if(b)renderDbDetail(b);}
+function renderDbDetail(b){
+  var tabs=['Nguyên tắc','Nên ăn','Hạn chế','Guideline'];
+  var contents=[
+    '<ul class="db-list">'+b.nt.map(function(t){return'<li>'+t+'</li>';}).join('')+'</ul>',
+    b.nd.map(function(f){return'<span class="food-good">'+f+'</span>';}).join(''),
+    b.nhc.map(function(f){return'<span class="food-bad">'+f+'</span>';}).join(''),
+    '<ul class="db-list">'+b.gl.map(function(g){return'<li style="font-size:12px;color:#888">'+g+'</li>';}).join('')+'</ul>'
+  ];
+  var tenEsc=b.ten.replace(/'/g,"\\'");
+  document.getElementById('db-detail').innerHTML=
+    '<div class="db-detail fade-up">'+
+    '<div class="db-detail-head"><div><span class="db-nhom" style="background:'+b.mau.bg+';color:'+b.mau.tc+'">'+b.nhom+'</span><div style="font-size:15px;font-weight:600;color:#1a1a1a;margin-top:4px">'+b.ten+'</div><div style="font-size:12px;color:#aaa">'+b.en+'</div></div>'+
+    '<button class="db-detail-close" onclick="document.getElementById(\'db-detail\').innerHTML=\'\';dbSel=null;renderDb(document.getElementById(\'db-search\').value)">×</button></div>'+
+    '<div class="db-stats">'+b.stats.map(function(s){return'<div class="db-stat"><div class="db-stat-val">'+s+'</div></div>';}).join('')+'</div>'+
+    '<div class="db-content"><div class="db-stab-row">'+tabs.map(function(t,i){return'<button class="db-stab'+(i===dbTab?' active':'')+'" onclick="dbSetTab('+i+')">'+t+'</button>';}).join('')+'</div>'+
+    '<div>'+contents[dbTab]+'</div>'+
+    '<button class="btn btn-primary btn-full" style="margin-top:14px" onclick="askAbout(\''+tenEsc+'\')">Hỏi AI về chế độ ăn cho '+b.ten+'</button>'+
+    '</div></div>';
+}
+function askAbout(ten){
+  goTab('chat',document.querySelector('.nav-btn'));
+  document.getElementById('chat-inp').value='Tôi bị '+ten+'. Tư vấn chi tiết chế độ ăn phù hợp và gợi ý thực đơn mẫu 1 ngày theo guideline mới nhất.';
+  sendChat();
+}
+
+// ══ SẢN PHẨM ══
+function spSwitch(name,btn){
+  document.querySelectorAll('#tab-sanpham .gl-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('#tab-sanpham .gl-tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('sp-'+name).classList.add('active');btn.classList.add('active');
+  if(name==='vn'){buildVNFilters();renderVN('');}
+}
+function spQuick(q){document.getElementById('sp-q').value=q;searchProduct();}
+
+async function searchProduct(){
+  var q=document.getElementById('sp-q').value.trim();if(!q)return;
+  var btn=document.getElementById('sp-btn'),res=document.getElementById('sp-result'),src=document.getElementById('sp-sources');
+  btn.textContent='⏳ Đang tìm...';btn.disabled=true;
+  res.innerHTML='<div style="color:#aaa;font-size:13px;padding:16px;text-align:center">⏳ Đang tìm kiếm thông tin sản phẩm...</div>';src.innerHTML='';
+  var system='Bạn là chuyên gia dinh dưỡng phân tích sản phẩm. Cung cấp: 1) Thông tin dinh dưỡng (calo, protein, carb, fat, đường, muối) trên 100g VÀ khẩu phần dùng. 2) Vitamin & khoáng chất nổi bật. 3) Đánh giá lành mạnh hay không. 4) Phù hợp/không phù hợp với ai. 5) Lưu ý thành phần. Tiếng Việt.';
+  var data=await callAI(
+    [{role:'user',parts:[{text:'Tra cứu thông tin dinh dưỡng đầy đủ của sản phẩm: '+q+'. Tìm từ nhà sản xuất hoặc nguồn đáng tin cậy.'}]}],
+    system,
+    [{googleSearch:{}}]
+  );
+  if(data.err)res.innerHTML='<div style="background:#fff5f5;border-radius:10px;padding:12px;border:1px solid #f09595;font-size:13px;color:#791F1F">'+data.err+'</div>';
+  else{res.innerHTML=md(data.text||'Không tìm thấy.');src.innerHTML=renderSources(data.meta);}
+  btn.textContent='Tìm';btn.disabled=false;
+}
+
+var spStream=null;
+async function startCamera(){
+  try{spStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});document.getElementById('sp-video').srcObject=spStream;document.getElementById('sp-camera-wrap').style.display='block';}
+  catch(e){alert('Không truy cập được camera: '+e.message);}
+}
+function stopCamera(){
+  if(spStream){spStream.getTracks().forEach(function(t){t.stop();});spStream=null;}
+  document.getElementById('sp-camera-wrap').style.display='none';
+}
+async function lookupBarcode(){
+  var code=document.getElementById('sp-barcode-inp').value.trim();
+  if(!code){alert('Vui lòng nhập mã vạch!');return;}
+  var res=document.getElementById('sp-barcode-result');
+  res.innerHTML='<span style="color:#aaa;font-size:13px">Đang tra cứu mã '+code+'...</span>';
+  try{
+    var r=await fetch('https://world.openfoodfacts.org/api/v0/product/'+code+'.json');
+    var data=await r.json();
+    if(data.status===1&&data.product){
+      var p=data.product,n=p.nutriments||{};
+      var name=p.product_name||p.product_name_vi||'Không rõ tên',brand=p.brands||'';
+      res.innerHTML='<div style="background:#f0faf5;border-radius:12px;padding:14px;border:1px solid #e8f5ee">'+
+        '<div style="font-size:15px;font-weight:600;color:#0F6E56;margin-bottom:2px">'+name+'</div>'+
+        (brand?'<div style="font-size:12px;color:#aaa;margin-bottom:10px">'+brand+'</div>':'')+
+        '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">'+
+        spStat('Năng lượng',(n['energy-kcal_100g']||n['energy_100g']||'—')+' kcal')+
+        spStat('Protein',(n['proteins_100g']||'—')+'g')+
+        spStat('Carb',(n['carbohydrates_100g']||'—')+'g')+
+        spStat('Chất béo',(n['fat_100g']||'—')+'g')+
+        spStat('Đường',(n['sugars_100g']||'—')+'g')+
+        spStat('Muối',(n['salt_100g']||'—')+'g')+
+        '</div><div style="font-size:11px;color:#aaa">Trên 100g | Nguồn: Open Food Facts</div>'+
+        '<button class="btn btn-primary btn-full" style="margin-top:10px;font-size:12px" onclick="spQuick(this.dataset.n)" data-n="'+name+'">AI phân tích chi tiết</button></div>';
+    }else{res.innerHTML='<div style="font-size:13px;color:#888;padding:12px;background:#f9f9f9;border-radius:10px">Không tìm thấy mã <strong>'+code+'</strong>. Thử tab "Tìm tên".</div>';}
+  }catch(e){res.innerHTML='<span style="color:#e24b4a;font-size:13px">Lỗi kết nối!</span>';}
+}
+function spStat(label,val){return'<div style="background:#fff;border-radius:8px;padding:8px;text-align:center;border:1px solid #e8f5ee"><div style="font-size:13px;font-weight:500;color:#1D9E75">'+val+'</div><div style="font-size:10px;color:#aaa;margin-top:2px">'+label+'</div></div>';}
+
+// Photo — Gemini Vision
+var spPhotoBase64=null,spPhotoType=null;
+function handlePhotoUpload(inp){
+  if(!inp.files||!inp.files[0])return;
+  var file=inp.files[0];spPhotoType=file.type||'image/jpeg';
+  var reader=new FileReader();
+  reader.onload=function(e){
+    spPhotoBase64=e.target.result.split(',')[1];
+    document.getElementById('sp-preview-img').src=e.target.result;
+    document.getElementById('sp-img-preview').style.display='block';
+    document.getElementById('sp-analyze-btn').style.display='block';
+    document.getElementById('sp-upload-label').style.padding='12px';
+  };
+  reader.readAsDataURL(file);
+}
+async function analyzePhoto(){
+  if(!spPhotoBase64){alert('Vui lòng chọn ảnh!');return;}
+  var btn=document.getElementById('sp-analyze-btn'),res=document.getElementById('sp-photo-result');
+  btn.textContent='⏳ AI đang đọc nhãn...';btn.disabled=true;res.innerHTML='';
+  var body={
+    contents:[{role:'user',parts:[
+      {inline_data:{mime_type:spPhotoType,data:spPhotoBase64}},
+      {text:'Đây là ảnh nhãn/bảng thành phần dinh dưỡng. Hãy: 1. Đọc và liệt kê thông tin dinh dưỡng (calo, protein, carb, fat, đường, muối, vitamin). 2. Đánh giá có lành mạnh không? 3. Phù hợp/không phù hợp với ai? 4. Lưu ý thành phần đáng chú ý. Trả lời bằng tiếng Việt.'}
+    ]}],
+    systemInstruction:{parts:[{text:'Bạn là chuyên gia dinh dưỡng. Đọc nhãn thực phẩm và phân tích chi tiết bằng tiếng Việt.'}]}
+  };
+  try{
+    var result=await callAI(body.contents,'Bạn là chuyên gia dinh dưỡng. Đọc nhãn thực phẩm và phân tích chi tiết bằng tiếng Việt.');
+    var text=result.err||result.text||'Không đọc được nhãn.';
+    res.innerHTML='<div style="background:#f0faf5;border-radius:12px;padding:14px;border:1px solid #e8f5ee">'+md(text)+'</div>';
+  }catch(e){res.innerHTML='<span style="color:#e24b4a;font-size:13px">Lỗi kết nối!</span>';}
+  btn.textContent='AI phân tích nhãn dinh dưỡng';btn.disabled=false;
+}
+
+// VN Foods
+var VN_FOODS=[
+  {ten:'Cơm trắng',nhom:'Ngũ cốc',calo:130,protein:2.7,carb:28.2,fat:0.3,moTa:'Thực phẩm chủ lực',luuy:'GI cao — tiểu đường kiểm soát khẩu phần'},
+  {ten:'Gạo lứt (cơm)',nhom:'Ngũ cốc',calo:111,protein:2.6,carb:23,fat:0.9,moTa:'Giàu chất xơ, GI thấp',luuy:'Tốt cho tiểu đường, tim mạch'},
+  {ten:'Bánh mì trắng',nhom:'Ngũ cốc',calo:265,protein:9,carb:49,fat:3.2,moTa:'Phổ biến bữa sáng',luuy:'GI cao, ít chất xơ'},
+  {ten:'Bún tươi',nhom:'Ngũ cốc',calo:109,protein:2.4,carb:25,fat:0.2,moTa:'Phổ biến bún bò, bún riêu',luuy:'Tinh bột tinh chế'},
+  {ten:'Phở (bánh phở)',nhom:'Ngũ cốc',calo:192,protein:4,carb:43,fat:0.4,moTa:'Thực phẩm truyền thống',luuy:'Carb cao'},
+  {ten:'Thịt heo nạc',nhom:'Thịt',calo:143,protein:20,carb:0,fat:7,moTa:'Nguồn protein phổ biến',luuy:'Chất béo bão hòa vừa'},
+  {ten:'Thịt bò nạc',nhom:'Thịt',calo:158,protein:21,carb:0,fat:8,moTa:'Giàu sắt và kẽm',luuy:'Hạn chế nếu mỡ máu cao'},
+  {ten:'Thịt gà (bỏ da)',nhom:'Thịt',calo:120,protein:23,carb:0,fat:2.6,moTa:'Protein cao, ít béo',luuy:'Tốt cho hầu hết mọi người'},
+  {ten:'Cá tra',nhom:'Hải sản',calo:128,protein:18,carb:0,fat:6,moTa:'Cá nước ngọt phổ biến VN',luuy:'Omega-3 thấp hơn cá biển'},
+  {ten:'Cá thu',nhom:'Hải sản',calo:205,protein:19,carb:0,fat:14,moTa:'Giàu omega-3, DHA',luuy:'Tốt cho tim mạch, não'},
+  {ten:'Tôm sú',nhom:'Hải sản',calo:99,protein:21,carb:0.2,fat:1.1,moTa:'Protein cao, ít béo',luuy:'Cholesterol khá cao'},
+  {ten:'Trứng gà',nhom:'Trứng & Sữa',calo:143,protein:13,carb:0.7,fat:9.5,moTa:'Dinh dưỡng toàn diện',luuy:'1–2 quả/ngày'},
+  {ten:'Sữa tươi nguyên kem',nhom:'Trứng & Sữa',calo:61,protein:3.2,carb:4.8,fat:3.3,moTa:'Nguồn canxi tốt',luuy:'Lactose intolerance cần loại không lactose'},
+  {ten:'Sữa chua (plain)',nhom:'Trứng & Sữa',calo:59,protein:3.5,carb:4.7,fat:3.3,moTa:'Probiotic tốt',luuy:'Chọn loại ít đường'},
+  {ten:'Đậu hũ (đậu phụ)',nhom:'Đậu & Hạt',calo:76,protein:8,carb:1.9,fat:4.8,moTa:'Protein thực vật',luuy:'Tốt cho ăn chay, tiểu đường'},
+  {ten:'Đậu đen',nhom:'Đậu & Hạt',calo:341,protein:21,carb:62,fat:1.4,moTa:'Giàu protein, xơ, sắt',luuy:'Thận mạn kiểm soát kali'},
+  {ten:'Rau muống',nhom:'Rau củ',calo:19,protein:2.6,carb:3.1,fat:0.2,moTa:'Giàu sắt, canxi, vitamin C',luuy:'Warfarin: chú ý vitamin K'},
+  {ten:'Bắp cải',nhom:'Rau củ',calo:25,protein:1.3,carb:5.8,fat:0.1,moTa:'Ít calo, nhiều vitamin C',luuy:'Tốt cho người thận (ít kali)'},
+  {ten:'Cà rốt',nhom:'Rau củ',calo:41,protein:0.9,carb:9.6,fat:0.2,moTa:'Giàu beta-carotene',luuy:'GI vừa'},
+  {ten:'Khoai lang',nhom:'Rau củ',calo:86,protein:1.6,carb:20,fat:0.1,moTa:'GI thấp hơn khoai tây',luuy:'Tốt tiểu đường khi ăn vừa'},
+  {ten:'Chuối',nhom:'Trái cây',calo:89,protein:1.1,carb:23,fat:0.3,moTa:'Giàu kali, năng lượng nhanh',luuy:'Tiểu đường & thận mạn hạn chế'},
+  {ten:'Bưởi',nhom:'Trái cây',calo:42,protein:0.8,carb:11,fat:0.1,moTa:'GI thấp, vitamin C cao',luuy:'Tương tác một số thuốc statin'},
+  {ten:'Ổi',nhom:'Trái cây',calo:68,protein:2.6,carb:14,fat:1,moTa:'GI thấp, vitamin C rất cao',luuy:'Tốt cho tiểu đường'},
+  {ten:'Xoài chín',nhom:'Trái cây',calo:60,protein:0.8,carb:15,fat:0.4,moTa:'Ngon nhưng đường cao',luuy:'Tiểu đường hạn chế'},
+  {ten:'Dầu ô-liu',nhom:'Dầu & Gia vị',calo:884,protein:0,carb:0,fat:100,moTa:'Chất béo không bão hòa đơn',luuy:'Tốt tim mạch, dùng vừa'},
+  {ten:'Nước mắm (1 thìa)',nhom:'Dầu & Gia vị',calo:15,protein:2.7,carb:0.7,fat:0,moTa:'Gia vị truyền thống',luuy:'Rất nhiều natri — hạn chế THA, tim, thận'},
+  {ten:'Mì gói Hảo Hảo',nhom:'Chế biến sẵn',calo:327,protein:7.2,carb:47,fat:13,moTa:'Thực phẩm tiện lợi',luuy:'Natri ~1200mg, chất béo cao — không lành mạnh'},
+  {ten:'Yakult (1 chai 65ml)',nhom:'Đồ uống',calo:50,protein:1,carb:12,fat:0,moTa:'Probiotic L. casei Shirota',luuy:'Đường 10g/chai — tiểu đường cẩn thận'},
+  {ten:'Pocari Sweat (500ml)',nhom:'Đồ uống',calo:125,protein:0,carb:31,fat:0,moTa:'Điện giải bù nước',luuy:'Tốt sau vận động, không dùng hàng ngày'},
+];
+var vnNhom='Tất cả';
+var VN_NHOMS=['Tất cả'].concat((function(){var s=new Set();VN_FOODS.forEach(function(f){s.add(f.nhom);});return Array.from(s);})());
+function buildVNFilters(){
+  var el=document.getElementById('sp-vn-filters');if(el.innerHTML)return;
+  el.innerHTML=VN_NHOMS.map(function(n){return'<button class="db-filter-btn'+(n===vnNhom?' active':'')+'" onclick="vnSetNhom(this.dataset.v)" data-v="'+n+'">'+n+'</button>';}).join('');
+}
+function vnSetNhom(n){vnNhom=n;document.querySelectorAll('#sp-vn-filters .db-filter-btn').forEach(function(b){b.classList.toggle('active',b.dataset.v===n);});renderVN(document.getElementById('sp-vn-search').value);}
+function filterVN(q){renderVN(q);}
+function renderVN(q){
+  var ql=(q||'').toLowerCase().trim();
+  var list=VN_FOODS.filter(function(f){var mf=vnNhom==='Tất cả'||f.nhom===vnNhom;if(!ql)return mf;return mf&&f.ten.toLowerCase().includes(ql);});
+  document.getElementById('sp-vn-grid').innerHTML=list.map(function(f,i){return'<button class="db-card" data-idx="'+i+'" data-ten="'+f.ten.replace(/"/g,'&quot;')+'" onclick="showVNDetail(parseInt(this.dataset.idx),this.dataset.ten)"><span class="db-nhom" style="background:#E1F5EE;color:#085041">'+f.nhom+'</span><div class="db-ten">'+f.ten+'</div><div style="font-size:11px;color:#1D9E75;margin-top:2px">'+f.calo+' kcal / 100g</div></button>';}).join('');
+  document.getElementById('sp-vn-detail').innerHTML='';
+}
+function showVNDetail(idx,ten){
+  var f=VN_FOODS.find(function(x){return x.ten===ten;})||VN_FOODS[idx];if(!f)return;
+  var tenEsc=f.ten.replace(/'/g,"\\'");
+  document.getElementById('sp-vn-detail').innerHTML=
+    '<div class="db-detail fade-up"><div class="db-detail-head"><div><span class="db-nhom" style="background:#E1F5EE;color:#085041">'+f.nhom+'</span>'+
+    '<div style="font-size:15px;font-weight:600;color:#1a1a1a;margin-top:4px">'+f.ten+'</div>'+
+    '<div style="font-size:12px;color:#888;margin-top:2px">'+f.moTa+'</div></div>'+
+    '<button class="db-detail-close" onclick="document.getElementById(\'sp-vn-detail\').innerHTML=\'\';renderVN(document.getElementById(\'sp-vn-search\').value)">×</button></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px;border-bottom:1px solid #f0f0f0">'+
+    spStat('Calo',f.calo+' kcal')+spStat('Protein',f.protein+'g')+spStat('Carb',f.carb+'g')+spStat('Chất béo',f.fat+'g')+
+    '</div><div style="padding:12px 16px 4px">'+
+    '<div style="background:#FFF3CD;border-radius:8px;padding:10px;font-size:12px;color:#856404;margin-bottom:12px">⚠️ '+f.luuy+'</div>'+
+    '<button class="btn btn-primary btn-full" style="margin-bottom:12px" onclick="spQuick(this.dataset.n+\' thông tin dinh dưỡng chi tiết\')" data-n="'+tenEsc+'">Hỏi AI chi tiết hơn</button></div></div>';
+  document.getElementById('sp-vn-detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+async function compareProducts(){
+  var p1=document.getElementById('cmp-1').value.trim(),p2=document.getElementById('cmp-2').value.trim(),p3=document.getElementById('cmp-3').value.trim();
+  var goal=document.getElementById('cmp-goal').value;
+  if(!p1||!p2){alert('Vui lòng nhập ít nhất 2 sản phẩm!');return;}
+  var btn=document.getElementById('cmp-btn'),res=document.getElementById('cmp-result');
+  btn.textContent='⏳ AI đang so sánh...';btn.disabled=true;res.innerHTML='';
+  var products=[p1,p2];if(p3)products.push(p3);
+  var prompt='So sánh dinh dưỡng: '+products.map(function(p,i){return(i+1)+'. '+p;}).join('; ')+'. Mục tiêu: '+goal+'. Yêu cầu: 1) Liệt kê calo/protein/carb/fat/đường/natri từng sản phẩm 2) Nhận xét so sánh 3) Kết luận sản phẩm nào tốt hơn 4) Khuyến nghị. Tiếng Việt.';
+  var data=await callAI([{role:'user',parts:[{text:prompt}]}],'Bạn là chuyên gia dinh dưỡng so sánh sản phẩm. Tìm thông tin từ nhà sản xuất.',[{googleSearch:{}}]);
+  if(data.err)res.innerHTML='<span style="color:#e24b4a">'+data.err+'</span>';
+  else res.innerHTML='<div style="background:#f0faf5;border-radius:12px;padding:14px;border:1px solid #e8f5ee">'+md(data.text||'Không so sánh được.')+'</div>';
+  btn.textContent='So sánh bằng AI';btn.disabled=false;
+}
+
+// INIT
+renderTracker();
+renderKeySt();
+if(!getKey()) openKeyModal();
+</script>
+</body>
+</html>
