@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dinh Dưỡng AI - Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#7e2a27",
+              "surface-container-highest": "#e1e3e2",
+              "on-surface-variant": "#3d4943",
+              "on-background": "#191c1c",
+              "background": "#f8faf9",
+              "surface-dim": "#d8dada",
+              "error": "#ba1a1a",
+              "inverse-on-surface": "#eff1f0",
+              "primary-container": "#00D084",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed": "#002117",
+              "surface": "#f8faf9",
+              "surface-tint": "#00D084",
+              "surface-variant": "#e1e3e2",
+              "on-surface": "#191c1c",
+              "tertiary-fixed": "#ffdad6",
+              "secondary-container": "#ccf6e6",
+              "tertiary-container": "#b85751",
+              "on-primary-container": "#002115",
+              "surface-container": "#eceeed",
+              "outline-variant": "#bccac1",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#f2f4f3",
+              "secondary": "#00D084",
+              "on-tertiary-fixed": "#410003",
+              "inverse-surface": "#2e3131",
+              "primary-fixed-dim": "#68dbae",
+              "on-tertiary-container": "#fffbff",
+              "on-error": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed-variant": "#00513e",
+              "on-error-container": "#93000a",
+              "surface-bright": "#f8faf9",
+              "error-container": "#ffdad6",
+              "outline": "#6d7a73",
+              "surface-container-high": "#e6e9e8",
+              "on-primary-fixed": "#002115",
+              "primary": "#00D084",
+              "primary-fixed": "#ccf6e6",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed-dim": "#84d6b9",
+              "tertiary": "#993f3a",
+              "secondary-fixed": "#ccf6e6",
+              "on-primary-fixed-variant": "#00513a",
+              "on-secondary-container": "#00513e",
+              "inverse-primary": "#68dbae",
+              "vibrant-green": "#00D084"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "1rem",
+              "2xl": "1.5rem",
+              "3xl": "2rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #00D084; border-radius: 10px; }
+        
+        .editorial-gradient {
+            background: linear-gradient(135deg, #00D084 0%, #00b372 100%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .glass-bubble-ai {
+            background: rgba(242, 244, 243, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-bubble-user {
+            background: rgba(0, 208, 132, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopAppBar Shell -->
+<header class="sticky top-0 z-50 w-full glass-panel shadow-[0_12px_40px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-[680px] mx-auto">
+<div class="text-xl font-extrabold text-[#008556] flex items-center gap-2 font-['Plus_Jakarta_Sans'] tracking-tight">
+<span class="material-symbols-outlined text-vibrant-green" style="font-variation-settings: 'FILL' 1;">soup_kitchen</span>
+<span>Dinh Dưỡng AI</span>
+</div>
+<div class="flex items-center gap-2 bg-secondary-container px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-on-secondary-container text-xs font-bold uppercase tracking-wider">AI sẵn sàng</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Navigation Tabs) Shell -->
+<nav class="sticky top-[72px] z-40 w-full overflow-x-auto no-scrollbar bg-surface border-b border-outline-variant/10">
+<div class="max-w-[680px] mx-auto flex items-center gap-8 px-6">
+<!-- Active Tab: Chat AI -->
+<a class="text-vibrant-green border-b-[3px] border-vibrant-green pb-2 font-bold flex items-center gap-2 whitespace-nowrap pt-3" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">chat_spark</span>
+<span class="text-sm font-['Plus_Jakarta_Sans']">Chat AI</span>
+</a>
+<a class="text-slate-500 pb-2 flex items-center gap-2 whitespace-nowrap pt-3 hover:text-vibrant-green transition-all" href="#">
+<span class="material-symbols-outlined text-lg">search</span>
+<span class="text-sm">Tra cứu</span>
+</a>
+<a class="text-slate-500 pb-2 flex items-center gap-2 whitespace-nowrap pt-3 hover:text-vibrant-green transition-all" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span class="text-sm">Nhật ký</span>
+</a>
+<a class="text-slate-500 pb-2 flex items-center gap-2 whitespace-nowrap pt-3 hover:text-vibrant-green transition-all" href="#">
+<span class="material-symbols-outlined text-lg">flatware</span>
+<span class="text-sm">Kho thực phẩm VN</span>
+</a>
+<a class="text-slate-500 pb-2 flex items-center gap-2 whitespace-nowrap pt-3 hover:text-vibrant-green transition-all" href="#">
+<span class="material-symbols-outlined text-lg">compare_arrows</span>
+<span class="text-sm">So sánh</span>
+</a>
+<a class="text-slate-500 pb-2 flex items-center gap-2 whitespace-nowrap pt-3 hover:text-vibrant-green transition-all" href="#">
+<span class="material-symbols-outlined text-lg">barcode_scanner</span>
+<span class="text-sm">Quét nhãn</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="max-w-[680px] mx-auto min-h-[calc(100vh-130px)] flex flex-col px-4 pt-6 pb-32">
+<!-- Chat History Area -->
+<section class="flex-grow space-y-8 custom-scrollbar overflow-y-auto mb-6 pr-2">
+<!-- AI Welcome Message -->
+<div class="flex items-start gap-3 max-w-[85%] group">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(0,208,132,0.15)]">
+<span class="material-symbols-outlined text-vibrant-green" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="space-y-2">
+<div class="glass-bubble-ai text-on-surface px-6 py-4 rounded-3xl rounded-tl-none leading-relaxed text-[15px] shadow-[0_12px_32px_-4px_rgba(0,0,0,0.06)]">
+                        Chào bạn! Tôi là chuyên gia dinh dưỡng AI. Hôm nay bạn muốn tìm hiểu về chế độ ăn uống hay phân tích món ăn nào không?
+                    </div>
+<span class="text-[10px] text-outline font-semibold px-2">Vừa xong</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-start gap-3 max-w-[85%] ml-auto flex-row-reverse">
+<div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApIX4KtaqVaR2PmAWJHx_zu_VGPv-RfRVLCxvAf6a7uk06TP_Ms4UHJ1mO_nYVVEpildBfBWH0aa18MbxjukitBVs4CbGpO7g5O5zx8kK5dOYttxkdyUUWxkYmkqp96H6EENrGcS_jRLidYJY-33aULirznRbiPRJ1yB_hGbZmbhBx4ABKJMC7c61CjCnSHiqnlQmxlWzNmc_g_zFaDEKGHhBNbJE6Cwn6E7tVD1INSTtvDatt101nPcLZouuiRtFHq0SGdraDWJXr"/>
+</div>
+<div class="space-y-2 text-right">
+<div class="glass-bubble-user text-white px-6 py-4 rounded-3xl rounded-tr-none leading-relaxed text-[15px] shadow-[0_16px_36px_-8px_rgba(0,208,132,0.3)]">
+                        Chào AI, tôi vừa ăn một bát Phở Bò. Bạn có thể phân tích hàm lượng dinh dưỡng giúp tôi được không?
+                    </div>
+<span class="text-[10px] text-outline font-semibold px-2">2 phút trước</span>
+</div>
+</div>
+<!-- AI Response with Bento Grid Analysis -->
+<div class="flex items-start gap-3 max-w-[90%] group">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(0,208,132,0.15)]">
+<span class="material-symbols-outlined text-vibrant-green" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="space-y-4 w-full">
+<div class="glass-bubble-ai text-on-surface px-6 py-4 rounded-3xl rounded-tl-none leading-relaxed text-[15px] shadow-[0_12px_32px_-4px_rgba(0,0,0,0.06)]">
+                        Tất nhiên rồi! Một bát Phở Bò truyền thống (khoảng 600-700g) thường có các chỉ số như sau:
+                    </div>
+<!-- Nutrition Bento Grid -->
+<div class="grid grid-cols-2 gap-4 w-full">
+<div class="bg-surface-container-lowest p-5 rounded-[24px] border border-outline-variant/10 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
+<span class="text-[10px] font-bold text-outline uppercase tracking-[0.1em] block mb-2">Năng lượng</span>
+<div class="text-3xl font-extrabold text-vibrant-green">~450 <span class="text-xs font-medium text-on-surface-variant">kcal</span></div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-[24px] border border-outline-variant/10 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
+<span class="text-[10px] font-bold text-outline uppercase tracking-[0.1em] block mb-2">Chất đạm</span>
+<div class="text-3xl font-extrabold text-[#00694c]">25 <span class="text-xs font-medium text-on-surface-variant">g</span></div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-[24px] border border-outline-variant/10 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
+<span class="text-[10px] font-bold text-outline uppercase tracking-[0.1em] block mb-2">Chất béo</span>
+<div class="text-3xl font-extrabold text-[#7e2a27]">12 <span class="text-xs font-medium text-on-surface-variant">g</span></div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-[24px] border border-outline-variant/10 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
+<span class="text-[10px] font-bold text-outline uppercase tracking-[0.1em] block mb-2">Tinh bột</span>
+<div class="text-3xl font-extrabold text-[#00513a]">58 <span class="text-xs font-medium text-on-surface-variant">g</span></div>
+</div>
+</div>
+<div class="bg-[#f0f4f2] text-on-surface px-6 py-4 rounded-[24px] leading-relaxed text-[15px] border border-outline-variant/10">
+                        Lưu ý: Phở có lượng Natri khá cao từ nước dùng. Bạn nên hạn chế húp hết nước nếu đang theo dõi huyết áp nhé!
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Input Area Shell -->
+<div class="fixed bottom-0 left-0 right-0 glass-panel z-50">
+<div class="max-w-[680px] mx-auto px-4 py-6 space-y-4">
+<!-- Quick Suggestion Pills -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="shrink-0 bg-white border border-outline-variant/30 text-on-surface-variant px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-secondary-container hover:text-vibrant-green transition-all shadow-sm">
+                    Tôi bị tiểu đường
+                </button>
+<button class="shrink-0 bg-white border border-outline-variant/30 text-on-surface-variant px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-secondary-container hover:text-vibrant-green transition-all shadow-sm">
+                    Cần giảm cân
+                </button>
+<button class="shrink-0 bg-white border border-outline-variant/30 text-on-surface-variant px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-secondary-container hover:text-vibrant-green transition-all shadow-sm">
+                    Thực đơn hôm nay...
+                </button>
+<button class="shrink-0 bg-white border border-outline-variant/30 text-on-surface-variant px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-secondary-container hover:text-vibrant-green transition-all shadow-sm">
+                    Món Việt ít calo
+                </button>
+</div>
+<!-- Input Bar -->
+<div class="flex items-center gap-3 bg-white border border-outline-variant/20 rounded-[24px] p-2 pr-3 focus-within:ring-4 focus-within:ring-vibrant-green/10 focus-within:border-vibrant-green transition-all shadow-[0_12px_40px_rgba(0,0,0,0.06)]">
+<button class="w-12 h-12 flex items-center justify-center text-outline hover:text-vibrant-green transition-colors">
+<span class="material-symbols-outlined text-2xl">add_circle</span>
+</button>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-[15px] font-medium placeholder:text-outline/50 px-0" placeholder="Hỏi AI về dinh dưỡng..." type="text"/>
+<button class="editorial-gradient w-12 h-12 rounded-[18px] flex items-center justify-center text-white shadow-[0_8px_20px_rgba(0,208,132,0.3)] active:scale-90 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<!-- Safety/Disclaimer -->
+<p class="text-[10px] text-center text-outline/60 font-bold tracking-widest uppercase">
+                Thông tin mang tính tham khảo • Dinh Dưỡng AI v2.4
+            </p>
+</div>
+</div>
+</body></html>

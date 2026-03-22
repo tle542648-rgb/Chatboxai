@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00D084", // Vibrant green from Design System
+                        "on-primary": "#ffffff",
+                        "surface": "#f8faf9",
+                        "on-surface": "#191c1c",
+                        "outline": "#6d7a73",
+                        "surface-container-low": "#f2f4f3",
+                        "surface-container-highest": "#e1e3e2",
+                        "surface-container-lowest": "#ffffff",
+                        "emerald": {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        "stone": {
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem", // 24px matches request
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopAppBar Shell (Shared Component 16) -->
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl shadow-[0_12px_40px_rgba(47,47,46,0.04)]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[680px] mx-auto">
+<div class="text-emerald-800 dark:text-emerald-400 font-extrabold flex items-center gap-2 text-lg">
+<span class="material-symbols-outlined" data-icon="soup_kitchen">soup_kitchen</span>
+<span>Dinh Dưỡng AI</span>
+</div>
+<div class="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-900/30 px-3 py-1.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-[#00D084] animate-pulse"></span>
+<span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">AI sẵn sàng</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar Pivot (Shared Component 16 context - mobile/web hybrid nav) -->
+<nav class="sticky top-[68px] z-40 w-full overflow-x-auto no-scrollbar bg-white/70 dark:bg-stone-900/70 backdrop-blur-2xl border-b border-stone-100">
+<div class="max-w-[680px] mx-auto flex items-center gap-6 px-6 h-14">
+<a class="text-stone-500 hover:text-primary transition-colors whitespace-nowrap text-sm font-medium flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="forum">forum</span>
+<span>Chat AI</span>
+</a>
+<a class="text-stone-500 hover:text-primary transition-colors whitespace-nowrap text-sm font-medium flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="search_insight">search_insight</span>
+<span>Tra cứu</span>
+</a>
+<a class="text-stone-500 hover:text-primary transition-colors whitespace-nowrap text-sm font-medium flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="auto_stories">auto_stories</span>
+<span>Nhật ký</span>
+</a>
+<!-- ACTIVE TAB: Kho thực phẩm VN -->
+<a class="text-emerald-900 font-bold border-b-2 border-primary pb-4 mt-4 flex items-center gap-2 whitespace-nowrap text-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Kho thực phẩm VN</span>
+</a>
+<a class="text-stone-500 hover:text-primary transition-colors whitespace-nowrap text-sm font-medium flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="compare_arrows">compare_arrows</span>
+<span>So sánh</span>
+</a>
+<a class="text-stone-500 hover:text-primary transition-colors whitespace-nowrap text-sm font-medium flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="barcode_scanner">barcode_scanner</span>
+<span>Quét nhãn</span>
+</a>
+</div>
+</nav>
+<main class="max-w-[680px] mx-auto px-6 py-10 pb-32">
+<!-- Editorial Header -->
+<header class="mb-10">
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight leading-tight mb-2">Thư viện Thực phẩm</h1>
+<p class="text-stone-500 text-lg font-medium">Hàng ngàn nguyên liệu Việt được chuẩn hóa dinh dưỡng bởi AI.</p>
+</header>
+<!-- Search & Filter Section -->
+<section class="mb-10 space-y-6">
+<div class="relative group">
+<input class="w-full h-14 bg-stone-100/50 border-none rounded-xl pl-12 pr-6 text-on-surface focus:ring-2 focus:ring-primary transition-all placeholder:text-stone-400" placeholder="Tìm kiếm tên thực phẩm..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="search">search</span>
+</div>
+<div class="flex flex-wrap gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="px-5 py-2.5 rounded-full bg-primary text-white text-sm font-bold shadow-[0_8px_20px_rgba(0,208,132,0.3)] whitespace-nowrap">Tất cả</button>
+<button class="px-5 py-2.5 rounded-full bg-stone-100 text-stone-600 text-sm font-semibold whitespace-nowrap hover:bg-stone-200 transition-colors">Ngũ cốc</button>
+<button class="px-5 py-2.5 rounded-full bg-stone-100 text-stone-600 text-sm font-semibold whitespace-nowrap hover:bg-stone-200 transition-colors">Thịt</button>
+<button class="px-5 py-2.5 rounded-full bg-stone-100 text-stone-600 text-sm font-semibold whitespace-nowrap hover:bg-stone-200 transition-colors">Hải sản</button>
+<button class="px-5 py-2.5 rounded-full bg-stone-100 text-stone-600 text-sm font-semibold whitespace-nowrap hover:bg-stone-200 transition-colors">Rau củ</button>
+<button class="px-5 py-2.5 rounded-full bg-stone-100 text-stone-600 text-sm font-semibold whitespace-nowrap hover:bg-stone-200 transition-colors">Trái cây</button>
+<button class="px-5 py-2.5 rounded-full bg-stone-100 text-stone-600 text-sm font-semibold whitespace-nowrap hover:bg-stone-200 transition-colors">Đồ uống</button>
+</div>
+</section>
+<!-- Food Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="group bg-white p-6 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase tracking-widest rounded-full">Hải sản</span>
+<span class="material-symbols-outlined text-stone-300 group-hover:text-primary transition-colors" data-icon="info">info</span>
+</div>
+<h3 class="text-xl font-extrabold text-on-surface mb-1">Cá hồi phi lê</h3>
+<p class="text-stone-500 text-sm font-medium">208 kcal <span class="text-stone-300">/ 100g</span></p>
+<div class="mt-4 flex gap-2 items-center">
+<div class="h-1.5 flex-1 bg-stone-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%]"></div>
+</div>
+<span class="text-[10px] font-bold text-primary">PROTEIN CAO</span>
+</div>
+</div>
+<!-- Card 2 (Selected Example) -->
+<div class="group bg-white p-6 rounded-xl border-2 border-primary shadow-[0_20px_40px_rgba(0,208,132,0.1)] cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase tracking-widest rounded-full">Trái cây</span>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-xl font-extrabold text-on-surface mb-1">Sầu riêng Ri6</h3>
+<p class="text-stone-500 text-sm font-medium">147 kcal <span class="text-stone-300">/ 100g</span></p>
+<div class="mt-4 flex gap-2 items-center">
+<div class="h-1.5 flex-1 bg-stone-100 rounded-full overflow-hidden">
+<div class="h-full bg-red-400 w-[85%]"></div>
+</div>
+<span class="text-[10px] font-bold text-red-500">ĐƯỜNG CAO</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-white p-6 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase tracking-widest rounded-full">Ngũ cốc</span>
+<span class="material-symbols-outlined text-stone-300" data-icon="info">info</span>
+</div>
+<h3 class="text-xl font-extrabold text-on-surface mb-1">Gạo lứt đỏ</h3>
+<p class="text-stone-500 text-sm font-medium">110 kcal <span class="text-stone-300">/ 100g</span></p>
+</div>
+<!-- Card 4 -->
+<div class="group bg-white p-6 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_20px_40_rgba(0,0,0,0.06)] cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase tracking-widest rounded-full">Rau củ</span>
+<span class="material-symbols-outlined text-stone-300" data-icon="info">info</span>
+</div>
+<h3 class="text-xl font-extrabold text-on-surface mb-1">Cải bó xôi</h3>
+<p class="text-stone-500 text-sm font-medium">23 kcal <span class="text-stone-300">/ 100g</span></p>
+</div>
+</div>
+<!-- Detail Panel (Opened State) -->
+<section class="mt-12 bg-white rounded-xl overflow-hidden border border-stone-100 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.08)]">
+<div class="p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-3xl font-extrabold text-on-surface mb-1">Sầu riêng Ri6</h2>
+<p class="text-stone-500 font-medium">Cơm vàng hạt lép, loại 1</p>
+</div>
+<div class="bg-emerald-900 px-5 py-3 rounded-2xl text-center shadow-lg">
+<span class="block text-white text-2xl font-extrabold leading-none">147</span>
+<span class="block text-emerald-300 text-[10px] font-bold uppercase mt-1">Calories</span>
+</div>
+</div>
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-3 gap-4 mb-8">
+<div class="bg-stone-50 p-5 rounded-xl text-center">
+<span class="text-[11px] font-bold text-stone-400 block mb-2 uppercase tracking-tight">Carbs</span>
+<span class="text-xl font-extrabold text-on-surface">27.1g</span>
+</div>
+<div class="bg-stone-50 p-5 rounded-xl text-center">
+<span class="text-[11px] font-bold text-stone-400 block mb-2 uppercase tracking-tight">Protein</span>
+<span class="text-xl font-extrabold text-on-surface">1.5g</span>
+</div>
+<div class="bg-stone-50 p-5 rounded-xl text-center">
+<span class="text-[11px] font-bold text-stone-400 block mb-2 uppercase tracking-tight">Fat</span>
+<span class="text-xl font-extrabold text-on-surface">5.3g</span>
+</div>
+</div>
+<!-- Warning Box - Minimal Modern Aesthetic -->
+<div class="bg-[#FFFBF2] border border-[#F5E6CC] text-stone-800 p-5 rounded-xl flex gap-4 mb-10 items-start">
+<span class="material-symbols-outlined text-orange-400" data-icon="warning">warning</span>
+<div class="space-y-1">
+<p class="font-extrabold text-sm text-stone-900">Cảnh báo dinh dưỡng</p>
+<p class="text-sm text-stone-600 leading-relaxed">Hàm lượng đường cao (GI cao). Người mắc bệnh tiểu đường hoặc đang giảm cân nên hạn chế tiêu thụ quá 2 múi mỗi lần.</p>
+</div>
+</div>
+<!-- AI Interaction Button -->
+<button class="w-full h-14 bg-primary text-white rounded-full font-extrabold flex items-center justify-center gap-2 shadow-[0_12px_30px_rgba(0,208,132,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="forum" style="font-variation-settings: 'FILL' 1;">forum</span>
+                Hỏi AI về món này
+            </button>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-2xl z-50 px-6 py-4 flex justify-around items-center border-t border-stone-100">
+<div class="flex flex-col items-center gap-1 text-stone-400">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-[10px] font-bold">Chat</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-[10px] font-bold">Kho</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-stone-400">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="text-[10px] font-bold">Nhật ký</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-stone-400">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold">Cá nhân</span>
+</div>
+</nav>
+</body></html>

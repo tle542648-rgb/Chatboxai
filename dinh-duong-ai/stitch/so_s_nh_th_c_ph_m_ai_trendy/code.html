@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#00D084", // Vibrant Green from Chlorophyll Tech
+              "primary-container": "#D1FAE5",
+              "on-primary-container": "#064E3B",
+              "secondary": "#0F766E",
+              "on-secondary": "#ffffff",
+              "surface": "#F9FAFB",
+              "on-surface": "#111827",
+              "surface-variant": "#F3F4F6",
+              "on-surface-variant": "#4B5563",
+              "outline": "#D1D5DB",
+              "outline-variant": "#E5E7EB",
+              "error": "#EF4444",
+              "background": "#F9FAFB"
+            },
+            fontFamily: {
+              "plus-jakarta-sans": ["'Plus Jakarta Sans'", "sans-serif"],
+              "headline": ["'Plus Jakarta Sans'", "sans-serif"],
+              "body": ["'Plus Jakarta Sans'", "sans-serif"],
+              "label": ["'Plus Jakarta Sans'", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "1rem",
+              "lg": "1.25rem",
+              "xl": "1.5rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .vibrant-gradient {
+            background: linear-gradient(135deg, #00D084 0%, #00B372 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .tech-shadow {
+            box-shadow: 0 20px 50px rgba(0, 208, 132, 0.08), 0 5px 15px rgba(0, 0, 0, 0.02);
+        }
+        .tech-glow {
+            box-shadow: 0 0 20px rgba(0, 208, 132, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen font-plus-jakarta-sans">
+<!-- TopAppBar from Components -->
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl shadow-[0_12px_40px_rgba(47,47,46,0.04)]">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[680px] mx-auto">
+<div class="text-emerald-800 dark:text-emerald-400 font-extrabold flex items-center gap-2 text-lg">
+<span class="material-symbols-outlined text-[#00D084]" data-icon="soup_kitchen">soup_kitchen</span>
+            Dinh Dưỡng AI
+        </div>
+<div class="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-900/30 px-3 py-1.5 rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">AI Sẵn Sàng</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Tab Style as per Responsive Pivot) -->
+<nav class="sticky top-[68px] z-40 w-full bg-white/70 dark:bg-stone-900/70 backdrop-blur-2xl border-b border-stone-100/50 overflow-x-auto no-scrollbar">
+<div class="max-w-[680px] mx-auto flex items-center gap-6 px-6 py-3 scroll-smooth whitespace-nowrap">
+<a class="text-stone-500 hover:text-emerald-600 px-3 py-1 text-sm font-medium transition-transform hover:translate-x-0.5" href="#">Chat AI</a>
+<a class="text-stone-500 hover:text-emerald-600 px-3 py-1 text-sm font-medium transition-transform hover:translate-x-0.5" href="#">Tra Cứu</a>
+<a class="text-stone-500 hover:text-emerald-600 px-3 py-1 text-sm font-medium transition-transform hover:translate-x-0.5" href="#">Nhật Ký</a>
+<a class="text-stone-500 hover:text-emerald-600 px-3 py-1 text-sm font-medium transition-transform hover:translate-x-0.5" href="#">Kho Thực Phẩm</a>
+<a class="bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 rounded-full font-bold px-4 py-1 text-sm shadow-[0_0_20px_rgba(82,249,168,0.3)]" href="#">So Sánh</a>
+<a class="text-stone-500 hover:text-emerald-600 px-3 py-1 text-sm font-medium transition-transform hover:translate-x-0.5" href="#">Quét Nhãn</a>
+</div>
+</nav>
+<main class="max-w-[680px] mx-auto px-6 py-12">
+<!-- Hero Section -->
+<section class="mb-14">
+<h1 class="text-[40px] font-extrabold tracking-tight text-on-surface mb-4 leading-[1.15]">So sánh dinh dưỡng thông minh</h1>
+<p class="text-on-surface-variant text-lg font-medium leading-relaxed max-w-[540px] opacity-80">Đối chiếu thành phần, calo và mức độ phù hợp của các sản phẩm thực phẩm dựa trên mục tiêu sức khỏe của bạn.</p>
+</section>
+<!-- Input Form Section -->
+<div class="glass-panel rounded-[2rem] p-8 mb-16 tech-shadow">
+<div class="grid gap-8">
+<div class="grid gap-4">
+<label class="text-[11px] font-bold text-primary uppercase tracking-[0.15em]">Chọn sản phẩm đối chiếu</label>
+<div class="relative group">
+<span class="absolute left-5 top-1/2 -translate-y-1/2 material-symbols-outlined text-stone-400 group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full pl-14 pr-6 py-4 bg-white/50 rounded-full border border-stone-100 focus:ring-4 focus:ring-primary/10 focus:border-primary text-on-surface placeholder-stone-400 transition-all outline-none" placeholder="Sản phẩm 1 (ví dụ: Sữa TH True Milk)" type="text"/>
+</div>
+<div class="relative group">
+<span class="absolute left-5 top-1/2 -translate-y-1/2 material-symbols-outlined text-stone-400 group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full pl-14 pr-6 py-4 bg-white/50 rounded-full border border-stone-100 focus:ring-4 focus:ring-primary/10 focus:border-primary text-on-surface placeholder-stone-400 transition-all outline-none" placeholder="Sản phẩm 2 (ví dụ: Sữa Vinamilk)" type="text"/>
+</div>
+<div class="relative group">
+<span class="absolute left-5 top-1/2 -translate-y-1/2 material-symbols-outlined text-stone-400 group-focus-within:text-primary transition-colors" data-icon="add">add</span>
+<input class="w-full pl-14 pr-6 py-4 bg-white/50 rounded-full border border-stone-100 focus:ring-4 focus:ring-primary/10 focus:border-primary text-on-surface placeholder-stone-400 transition-all outline-none" placeholder="Sản phẩm 3 (Không bắt buộc)" type="text"/>
+</div>
+</div>
+<div class="grid gap-4">
+<label class="text-[11px] font-bold text-primary uppercase tracking-[0.15em]">Mục tiêu sức khỏe</label>
+<div class="relative">
+<select class="w-full appearance-none pl-6 pr-12 py-4 bg-white/50 rounded-full border border-stone-100 focus:ring-4 focus:ring-primary/10 focus:border-primary text-on-surface transition-all outline-none cursor-pointer">
+<option>Giảm cân</option>
+<option>Tăng cơ</option>
+<option>Tim mạch</option>
+<option>Tiểu đường</option>
+</select>
+<span class="absolute right-6 top-1/2 -translate-y-1/2 material-symbols-outlined text-stone-400 pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<button class="vibrant-gradient w-full py-5 rounded-full text-white font-bold text-lg flex items-center justify-center gap-3 scale-95 active:scale-90 transition-transform tech-glow">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                So sánh bằng AI
+            </button>
+</div>
+</div>
+<!-- Comparison Results -->
+<div class="space-y-10">
+<h2 class="text-2xl font-extrabold text-on-surface flex items-center gap-3">
+<span class="bg-primary/10 p-2 rounded-xl text-primary material-symbols-outlined" data-icon="analytics">analytics</span>
+            Kết quả phân tích
+        </h2>
+<!-- Table Wrapper with Glassmorphism -->
+<div class="glass-panel rounded-[2rem] overflow-hidden tech-shadow">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-emerald-50/50">
+<th class="p-6 text-[10px] font-black text-emerald-800 uppercase tracking-widest">Tiêu chí</th>
+<th class="p-6 text-sm font-bold text-emerald-700">TH True Milk</th>
+<th class="p-6 text-sm font-bold text-emerald-700">Vinamilk</th>
+</tr>
+</thead>
+<tbody class="text-on-surface">
+<tr class="border-b border-stone-100/50">
+<td class="p-6 text-sm font-semibold text-stone-500">Năng lượng (Kcal)</td>
+<td class="p-6 text-sm font-medium">62 Kcal</td>
+<td class="p-6 text-sm font-medium">75 Kcal</td>
+</tr>
+<tr class="border-b border-stone-100/50 bg-emerald-50/20">
+<td class="p-6 text-sm font-semibold text-stone-500">Chất đạm (Protein)</td>
+<td class="p-6 text-sm font-bold text-primary">3.0 g</td>
+<td class="p-6 text-sm font-medium">2.8 g</td>
+</tr>
+<tr class="border-b border-stone-100/50">
+<td class="p-6 text-sm font-semibold text-stone-500">Chất béo</td>
+<td class="p-6 text-sm font-medium">3.3 g</td>
+<td class="p-6 text-sm font-medium">3.5 g</td>
+</tr>
+<tr class="border-b border-stone-100/50 bg-emerald-50/20">
+<td class="p-6 text-sm font-semibold text-stone-500">Đường tổng</td>
+<td class="p-6 text-sm font-medium">4.6 g</td>
+<td class="p-6 text-sm font-bold text-error">7.2 g</td>
+</tr>
+<tr>
+<td class="p-6 text-sm font-semibold text-stone-500">Canxi</td>
+<td class="p-6 text-sm font-medium">104 mg</td>
+<td class="p-6 text-sm font-medium">110 mg</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- AI Conclusion Box with Tech Vibe -->
+<div class="relative overflow-hidden p-8 rounded-[2rem] bg-emerald-900 text-white shadow-2xl">
+<!-- Background Decoration -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-[80px] -mr-32 -mt-32"></div>
+<div class="relative flex items-start gap-5">
+<div class="bg-primary p-3 rounded-2xl text-white tech-glow">
+<span class="material-symbols-outlined text-2xl" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h3 class="text-xl font-extrabold mb-3 flex items-center gap-2">
+                        Kết luận từ AI Dinh Dưỡng
+                        <span class="inline-block w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+</h3>
+<p class="text-emerald-50/90 leading-relaxed font-medium">
+                        Dựa trên mục tiêu <span class="text-primary font-bold">Giảm cân</span>, sản phẩm <span class="font-bold underline decoration-primary underline-offset-4">TH True Milk</span> là lựa chọn tối ưu hơn. Nó chứa lượng đường thấp hơn đáng kể (ít hơn 36%) so với Vinamilk, giúp kiểm soát chỉ số đường huyết tốt hơn. Dù lượng Canxi thấp hơn một chút, nhưng mật độ Protein tương đương giúp duy trì cảm giác no lâu.
+                    </p>
+</div>
+</div>
+<div class="relative mt-8 flex gap-3">
+<span class="px-4 py-1.5 bg-white/10 backdrop-blur-md text-primary text-[11px] font-black rounded-full border border-white/5 uppercase tracking-wider">#LowSugar</span>
+<span class="px-4 py-1.5 bg-white/10 backdrop-blur-md text-primary text-[11px] font-black rounded-full border border-white/5 uppercase tracking-wider">#WeightLoss</span>
+</div>
+</div>
+</div>
+<!-- Extra Insights -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="glass-panel p-8 rounded-[2rem] tech-shadow">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-500" data-icon="warning">warning</span>
+</div>
+<h4 class="font-bold text-on-surface">Lưu ý thành phần</h4>
+</div>
+<p class="text-sm text-stone-500 font-medium leading-relaxed">Cả hai sản phẩm đều chứa Lactose tự nhiên. Nếu bạn nhạy cảm với tiêu hóa, hãy cân nhắc dòng sữa tách béo hoặc không đường hoàn toàn.</p>
+</div>
+<div class="glass-panel p-8 rounded-[2rem] tech-shadow">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="restaurant_menu">restaurant_menu</span>
+</div>
+<h4 class="font-bold text-on-surface">Gợi ý kèm theo</h4>
+</div>
+<p class="text-sm text-stone-500 font-medium leading-relaxed">Kết hợp với 15g hạt chia để tăng cường chất xơ và Omega-3, giúp hỗ trợ quá trình giảm cân bền vững.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<div class="md:hidden fixed bottom-6 left-6 right-6 bg-white/80 backdrop-blur-2xl rounded-full border border-white/50 shadow-2xl z-50 py-3 px-6">
+<div class="flex justify-around items-center">
+<button class="flex flex-col items-center gap-1 text-stone-400">
+<span class="material-symbols-outlined" data-icon="chat_sparkle">chat_spark</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">Chat</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone-400">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">Tra cứu</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="compare_arrows" style="font-variation-settings: 'FILL' 1;">compare_arrows</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">So sánh</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-stone-400">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">Nhật ký</span>
+</button>
+</div>
+</div>
+<!-- Background Decorative Elements -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none opacity-40">
+<div class="absolute top-[-15%] left-[-15%] w-[60%] h-[60%] bg-emerald-100 rounded-full blur-[140px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-teal-50 rounded-full blur-[120px]"></div>
+</div>
+</body></html>
